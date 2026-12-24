@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central Olho Vivo</title>
+<meta name="description" content="Todos os sites e ferramentas da operação em um só lugar.">
+<meta name="theme-color" content="#2b0048">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23660099'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23e6007e'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Mona Sans";src:url(mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+:root{--noite:#2b0048;--roxo:#660099;--magenta:#e6007e;--papel:#fff;--cinza:#f3f2f5;--linha:#dcd8e1;--tinta:#1f0a2e;--suave:#625a6b;--lilas:#d3b5e8;--margem:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{margin:0;font:1rem/1.5 "Mona Sans","Segoe UI",system-ui,sans-serif;color:var(--tinta);background:var(--papel)}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--magenta);outline-offset:3px}
+
+.topo{position:relative;background:var(--noite);color:#fff;min-height:min(600px,86vh);display:flex;flex-direction:column;justify-content:space-between;gap:72px;padding:32px var(--margem) 56px;overflow:hidden}
+.topo canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.topo>:not(canvas){position:relative}
+.marca{font-weight:800;font-size:1.75rem;letter-spacing:-.04em;line-height:1}
+h1{font-weight:850;font-stretch:112%;font-size:clamp(3rem,10vw,8rem);line-height:.92;letter-spacing:-.045em}
+h1 span{display:block}
+.topo p{margin-top:24px;font-size:1.1875rem;color:var(--lilas);max-width:32rem;text-wrap:pretty}
+
+.bloco{padding:72px var(--margem)}
+.bloco+.bloco{padding-top:0}
+h2{font-weight:800;font-stretch:108%;font-size:clamp(1.75rem,3.4vw,2.5rem);letter-spacing:-.03em;line-height:1.1}
+.lista{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,64px);border-top:2px solid var(--roxo)}
+.lista a{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:4px 20px;align-content:start;height:100%;padding:24px 0;text-decoration:none;border-bottom:1px solid var(--linha)}
+.lista h3{font-size:1.375rem;font-weight:750;letter-spacing:-.02em;line-height:1.2;color:var(--roxo)}
+.lista p{grid-column:1;color:var(--suave);text-wrap:pretty}
+.lista svg{grid-column:2;grid-row:1;width:24px;height:24px;color:var(--roxo);transition:transform .2s ease-out,color .2s}
+@media(hover:hover){.lista a:hover h3{color:var(--magenta)}.lista a:hover svg{color:var(--magenta);transform:translate(4px,-4px)}}
+
+.robo{background:var(--cinza);padding:72px var(--margem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(32px,6vw,96px);align-items:start}
+.robo .txt p{margin-top:16px;font-size:1.0625rem;color:var(--suave);max-width:34rem;text-wrap:pretty}
+.baixar{display:inline-flex;align-items:center;gap:12px;margin-top:28px;min-height:56px;padding:0 28px;border-radius:12px;background:var(--magenta);color:#fff;font-weight:700;font-size:1.0625rem;text-decoration:none;transition:background .2s}
+.baixar svg{width:22px;height:22px}
+.baixar:hover{background:#bf0069}.baixar:focus-visible{outline-color:var(--roxo)}
+.robo .nota{font-size:.9375rem!important}
+.passos{counter-reset:p;background:var(--papel);border-radius:16px;padding:8px 28px}
+.passos li{counter-increment:p;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:20px 0}
+.passos li+li{border-top:1px solid var(--linha)}
+.passos li::before{content:counter(p);font-weight:800;font-size:1.375rem;line-height:1.1;color:var(--roxo)}
+.passos b{font-weight:700}
+.passos span{color:var(--suave)}
+
+footer{background:var(--noite);color:var(--lilas);padding:28px var(--margem);font-size:.875rem}
+@media(max-width:800px){.lista,.robo{grid-template-columns:minmax(0,1fr)}.topo{min-height:480px}.topo canvas{opacity:.32}.topo p{color:#fff}.bloco,.robo{padding-top:56px;padding-bottom:56px}.passos{padding:4px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol></svg>
+
+<header class="topo">
+  <canvas id="fibras" aria-hidden="true"></canvas>
+  <div class="marca">vivo</div>
+  <div>
+    <h1><span>Central</span><span>Olho Vivo</span></h1>
+    <p>Todos os sites e ferramentas da operação em um só lugar.</p>
+  </div>
+</header>
+
+<main>
+  <!-- Para acrescentar um site: copie um <li> inteiro, cole abaixo e troque o link, o nome e o texto. -->
+  <section class="bloco" aria-labelledby="t-campo">
+    <h2 id="t-campo">Campo</h2>
+    <ul class="lista">
+      <li><a href="https://olhovivoabc.github.io/projeto-cabista/"><h3>Projeto Cabista</h3><p>Acionamento em campo, triagem, agenda de cada cabista, dashboards e mapa.</p><svg aria-hidden="true"><use href="#ir"/></svg></a></li>
+      <li><a href="https://olhovivoabc.github.io/RIT/"><h3>RITs</h3><p>Acompanhamento dos técnicos e qualidade das instalações, com meta semanal. Pede login.</p><svg aria-hidden="true"><use href="#ir"/></svg></a></li>
+      <li><a href="https://olhovivo-abcmogi.netlify.app/"><h3>Olho VIVO ABC-Mogi</h3><p>Apontamento e gestão de falhas de campo no ABC e em Mogi. Criado por Aislan de Morais.</p><svg aria-hidden="true"><use href="#ir"/></svg></a></li>
+      <li><a href="https://olhovivo-sp.netlify.app/"><h3>Olho VIVO São Paulo</h3><p>Apontamento e gestão de falhas de campo em São Paulo. Criado por Aislan de Morais.</p><svg aria-hidden="true"><use href="#ir"/></svg></a></li>
+    </ul>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-ind">
+    <h2 id="t-ind">Indicadores</h2>
+    <ul class="lista">
+      <li><a href="https://olhovivoabc.github.io/Producao/"><h3>Gestão de Produção Vivo</h3><p>PU por técnico, TME, abertura de horário e atividades não iniciadas. Pede login.</p><svg aria-hidden="true"><use href="#ir"/></svg></a></li>
+      <li><a href="https://olhovivoabc.github.io/saude-backlog/"><h3>Saúde do Backlog</h3><p>Idade dos reparos GPON, motivos de abertura e primárias concentradas fora de massiva.</p><svg aria-hidden="true"><use href="#ir"/></svg></a></li>
+      <li><a href="https://olhovivoabc.github.io/media-abc-at/"><h3>Entrante Online</h3><p>Volume por hora comparado com a média das quatro últimas semanas.</p><svg aria-hidden="true"><use href="#ir"/></svg></a></li>
+      <li><a href="https://olhovivoabc.github.io/vivomais-campo/"><h3>Status de Adesão</h3><p>Adesão dos técnicos à ferramenta por regional, cluster e gerência.</p><svg aria-hidden="true"><use href="#ir"/></svg></a></li>
+    </ul>
+  </section>
+
+  <section class="robo" id="robo" aria-labelledby="t-robo">
+    <div class="txt">
+      <h2 id="t-robo">Robô Alerta Down Performance</h2>
+      <p>Consulta os designadores da sua planilha no WebRadius e devolve o status de cada linha em Excel. No primeiro uso, foram 800 casos em cerca de 20 minutos.</p>
+      <a class="baixar" href="Alerta_Down_Performance.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Baixar o robô</a>
+      <p class="nota">Versão 3.0.4 para Windows. Precisa de Python 3.10 ou mais novo, Chrome ou Edge e rede corporativa ou VPN.</p>
+    </div>
+    <ol class="passos">
+      <li><div><b>Extraia o arquivo .zip</b><br><span>Clique com o botão direito nele e escolha Extrair Tudo.</span></div></li>
+      <li><div><b>Abra o Instalar.bat</b><br><span>Só na primeira vez. Ele pede o endereço do WebRadius; se não tiver, fale com o Rafael.</span></div></li>
+      <li><div><b>Abra pelo atalho na área de trabalho</b><br><span>Escolha a planilha .xlsx com a coluna DESIGNATOR ou DESIGNADOR.</span></div></li>
+      <li><div><b>Entre com o seu acesso e inicie</b><br><span>A senha não fica gravada. O resultado sai na pasta storage/data.</span></div></li>
+    </ol>
+  </section>
+</main>
+
+<footer>Desenvolvido e atualizado por: Rafael Lopes</footer>
+
+<script src="feixe.js"></script>
+<script>
+// oito fibras, uma para cada site, chegando à base da capa
+feixe(document.getElementById('fibras'), {
+  alvos: r => Array.from({length: 8}, (_, i) => ({x: r.width * (r.width < 800 ? .3 + i * .09 : .54 + i * .055), y: r.height + 6})),
+  forcas: [.5, .75, .45, .9, .6, 1, .5, .8]
+});
+</script>
+</body>
+</html>
