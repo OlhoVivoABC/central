@@ -30,7 +30,8 @@ h1 span{display:block}
 h2{font-weight:800;font-stretch:108%;font-size:clamp(1.75rem,3.4vw,2.5rem);letter-spacing:-.03em;line-height:1.1}
 .lista{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,64px);border-top:2px solid var(--roxo)}
 .lista a{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:4px 20px;align-content:start;height:100%;padding:24px 0;text-decoration:none;border-bottom:1px solid var(--linha)}
-.lista h3{font-size:1.375rem;font-weight:750;letter-spacing:-.02em;line-height:1.2;color:var(--roxo)}
+.lista li:last-child:nth-child(odd){grid-column:1/-1}
+  .lista h3{font-size:1.375rem;font-weight:750;letter-spacing:-.02em;line-height:1.2;color:var(--roxo)}
 .lista p{grid-column:1;color:var(--suave);text-wrap:pretty}
 .lista svg{grid-column:2;grid-row:1;width:24px;height:24px;color:var(--roxo);transition:transform .2s ease-out,color .2s}
 @media(hover:hover){.lista a:hover h3{color:var(--magenta)}.lista a:hover svg{color:var(--magenta);transform:translate(4px,-4px)}}
@@ -73,7 +74,6 @@ footer{background:var(--noite);color:var(--lilas);padding:28px var(--margem);fon
       <li><a href="https://olhovivoabc.github.io/projeto-cabista/"><h3>Projeto Cabista</h3><p>Acionamento em campo, triagem, agenda de cada cabista, dashboards e mapa.</p><svg aria-hidden="true"><use href="#ir"/></svg></a></li>
       <li><a href="https://olhovivoabc.github.io/RIT/"><h3>RITs</h3><p>Acompanhamento dos técnicos e qualidade das instalações, com meta semanal. Pede login.</p><svg aria-hidden="true"><use href="#ir"/></svg></a></li>
       <li><a href="https://olhovivo-abcmogi.netlify.app/"><h3>Olho VIVO ABC-Mogi</h3><p>Apontamento e gestão de falhas de campo no ABC e em Mogi. Criado por Aislan de Morais.</p><svg aria-hidden="true"><use href="#ir"/></svg></a></li>
-      <li><a href="https://olhovivo-sp.netlify.app/"><h3>Olho VIVO São Paulo</h3><p>Apontamento e gestão de falhas de campo em São Paulo. Criado por Aislan de Morais.</p><svg aria-hidden="true"><use href="#ir"/></svg></a></li>
     </ul>
   </section>
 
@@ -107,9 +107,9 @@ footer{background:var(--noite);color:var(--lilas);padding:28px var(--margem);fon
 
 <script src="feixe.js"></script>
 <script>
-// oito fibras, uma para cada site, chegando à base da capa
+// sete fibras, uma para cada site, chegando à base da capa
 feixe(document.getElementById('fibras'), {
-  alvos: r => Array.from({length: 8}, (_, i) => ({x: r.width * (r.width < 800 ? .3 + i * .09 : .54 + i * .055), y: r.height + 6})),
+  alvos: r => Array.from({length: 7}, (_, i) => ({x: r.width * (r.width < 800 ? .3 + i * .09 : .54 + i * .055), y: r.height + 6})),
   forcas: [.5, .75, .45, .9, .6, 1, .5, .8]
 });
 </script>
