@@ -4,114 +4,304 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Central Olho Vivo</title>
-<meta name="description" content="Todos os sites e ferramentas da operação em um só lugar.">
-<meta name="theme-color" content="#2b0048">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23660099'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23e6007e'/%3E%3C/svg%3E">
+<meta name="description" content="Os sites da operação e o robô Alerta Down Performance.">
+<meta name="theme-color" content="#660099">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23660099'/%3E%3Cpath d='M6 5h8v9H6zM18 18h8v9h-8zM6 18h8v9H6z' fill='%23fff'/%3E%3Cpath d='M18 5h8v9h-8z' fill='%23e6007e'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Mona Sans";src:url(mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
-:root{--noite:#2b0048;--roxo:#660099;--magenta:#e6007e;--papel:#fff;--cinza:#f3f2f5;--linha:#dcd8e1;--tinta:#1f0a2e;--suave:#625a6b;--lilas:#d3b5e8;--margem:clamp(20px,5vw,72px)}
+:root{--roxo:#660099;--magenta:#e6007e;--claro:#ecd9f8;--margem:clamp(20px,5vw,72px)}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
-body{margin:0;font:1rem/1.5 "Mona Sans","Segoe UI",system-ui,sans-serif;color:var(--tinta);background:var(--papel)}
-h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--magenta);outline-offset:3px}
+html{-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;background:var(--roxo)}
+body{margin:0;color:#fff;font:1rem/1.5 "Mona Sans","Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p,ul,ol{margin:0;padding:0;font-size:inherit;font-weight:inherit}
+ul,ol{list-style:none}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
-.topo{position:relative;background:var(--noite);color:#fff;min-height:min(600px,86vh);display:flex;flex-direction:column;justify-content:space-between;gap:72px;padding:32px var(--margem) 56px;overflow:hidden}
-.topo canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.topo>:not(canvas){position:relative}
-.marca{font-weight:800;font-size:1.75rem;letter-spacing:-.04em;line-height:1}
-h1{font-weight:850;font-stretch:112%;font-size:clamp(3rem,10vw,8rem);line-height:.92;letter-spacing:-.045em}
+#predio{position:fixed;inset:0;width:100%;height:100%;display:block}
+main,footer{position:relative;width:min(52%,760px);padding-left:var(--margem);pointer-events:none}
+main a{pointer-events:auto}
+.marca{padding-top:32px;font-weight:800;font-size:1.75rem;letter-spacing:-.04em;line-height:1}
+h1{margin-top:clamp(48px,11vh,112px);font-weight:850;font-stretch:112%;font-size:clamp(3rem,7.4vw,7.25rem);line-height:.92;letter-spacing:-.045em}
 h1 span{display:block}
-.topo p{margin-top:24px;font-size:1.1875rem;color:var(--lilas);max-width:32rem;text-wrap:pretty}
+.grupo{margin-top:56px;font-weight:800;font-size:1.5rem;letter-spacing:-.02em;line-height:1.2}
+.grupo+ul{margin-top:12px}
+#sites{position:relative}
+#luz{position:absolute;left:-20px;right:0;top:0;height:0;border-radius:10px;background:var(--magenta);transition:transform .32s cubic-bezier(.3,1.25,.5,1),height .32s;opacity:0}
+#luz.on{opacity:1}
+#sites li{position:relative}
+#sites li a{display:block;margin-left:-20px;padding:14px 20px 16px;border-radius:10px;text-decoration:none}
+#sites h3{font-weight:800;font-stretch:106%;font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.15;letter-spacing:-.03em}
+#sites p{margin-top:4px;color:var(--claro);text-wrap:pretty}
+#sites li.ativo p{color:#fff}
 
-.bloco{padding:72px var(--margem)}
-.bloco+.bloco{padding-top:0}
-h2{font-weight:800;font-stretch:108%;font-size:clamp(1.75rem,3.4vw,2.5rem);letter-spacing:-.03em;line-height:1.1}
-.lista{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,64px);border-top:2px solid var(--roxo)}
-.lista a{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:4px 20px;align-content:start;height:100%;padding:24px 0;text-decoration:none;border-bottom:1px solid var(--linha)}
-.lista li:last-child:nth-child(odd){grid-column:1/-1}
-  .lista h3{font-size:1.375rem;font-weight:750;letter-spacing:-.02em;line-height:1.2;color:var(--roxo)}
-.lista p{grid-column:1;color:var(--suave);text-wrap:pretty}
-.lista svg{grid-column:2;grid-row:1;width:24px;height:24px;color:var(--roxo);transition:transform .2s ease-out,color .2s}
-@media(hover:hover){.lista a:hover h3{color:var(--magenta)}.lista a:hover svg{color:var(--magenta);transform:translate(4px,-4px)}}
+#robo{padding:120px 0 72px}
+#robo h2{font-weight:850;font-stretch:110%;font-size:clamp(2.25rem,4.4vw,4rem);line-height:.98;letter-spacing:-.04em;text-wrap:balance}
+#robo p{margin-top:20px;max-width:34rem;font-size:1.125rem;text-wrap:pretty}
+.baixar{display:inline-block;margin-top:28px;padding:18px 32px;border-radius:10px;background:#fff;color:var(--roxo);font-weight:800;font-size:1.25rem;line-height:1.2;text-decoration:none;transition:background .15s,color .15s,scale .15s}
+.baixar:active{scale:.96}
+#robo .nota{font-size:1rem;color:var(--claro)}
+#robo ol{margin-top:36px;max-width:36rem;counter-reset:p}
+#robo li{counter-increment:p;position:relative;padding-left:44px}
+#robo li+li{margin-top:18px}
+#robo li::before{content:counter(p);position:absolute;left:0;top:-5px;font-weight:850;font-size:1.75rem;line-height:1.2}
+#robo b{display:block;font-weight:750}
+#robo li span{display:block;color:var(--claro);text-wrap:pretty}
+footer{padding-bottom:32px;font-size:.875rem;color:var(--claro)}
+@media(hover:hover){.baixar:hover{background:var(--magenta);color:#fff}}
 
-.robo{background:var(--cinza);padding:72px var(--margem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(32px,6vw,96px);align-items:start}
-.robo .txt p{margin-top:16px;font-size:1.0625rem;color:var(--suave);max-width:34rem;text-wrap:pretty}
-.baixar{display:inline-flex;align-items:center;gap:12px;margin-top:28px;min-height:56px;padding:0 28px;border-radius:12px;background:var(--magenta);color:#fff;font-weight:700;font-size:1.0625rem;text-decoration:none;transition:background .2s}
-.baixar svg{width:22px;height:22px}
-.baixar:hover{background:#bf0069}.baixar:focus-visible{outline-color:var(--roxo)}
-.robo .nota{font-size:.9375rem!important}
-.passos{counter-reset:p;background:var(--papel);border-radius:16px;padding:8px 28px}
-.passos li{counter-increment:p;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:20px 0}
-.passos li+li{border-top:1px solid var(--linha)}
-.passos li::before{content:counter(p);font-weight:800;font-size:1.375rem;line-height:1.1;color:var(--roxo)}
-.passos b{font-weight:700}
-.passos span{color:var(--suave)}
-
-footer{background:var(--noite);color:var(--lilas);padding:28px var(--margem);font-size:.875rem}
-@media(max-width:800px){.lista,.robo{grid-template-columns:minmax(0,1fr)}.topo{min-height:480px}.topo canvas{opacity:.32}.topo p{color:#fff}.bloco,.robo{padding-top:56px;padding-bottom:56px}.passos{padding:4px 20px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:900px){
+  body{display:block}
+  #predio{position:sticky;top:0;z-index:2;height:36vh;height:36svh;min-height:230px}
+  main,footer{width:auto;padding-right:20px;padding-left:20px}
+  .marca{padding-top:24px}
+  h1{margin-top:24px;font-size:clamp(3rem,15.5vw,6rem)}
+  .grupo{margin-top:40px}
+  #luz{left:-12px;right:-12px}
+  #sites li a{margin:0 -12px;padding:14px 12px 16px}
+  #robo{padding-top:80px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol></svg>
-
-<header class="topo">
-  <canvas id="fibras" aria-hidden="true"></canvas>
-  <div class="marca">vivo</div>
-  <div>
-    <h1><span>Central</span><span>Olho Vivo</span></h1>
-    <p>Todos os sites e ferramentas da operação em um só lugar.</p>
-  </div>
-</header>
-
+<canvas id="predio" aria-hidden="true"></canvas>
 <main>
-  <!-- Para acrescentar um site: copie um <li> inteiro, cole abaixo e troque o link, o nome e o texto. -->
-  <section class="bloco" aria-labelledby="t-campo">
-    <h2 id="t-campo">Campo</h2>
-    <ul class="lista">
-      <li><a href="https://olhovivoabc.github.io/projeto-cabista/"><h3>Projeto Cabista</h3><p>Acionamento em campo, triagem, agenda de cada cabista, dashboards e mapa.</p><svg aria-hidden="true"><use href="#ir"/></svg></a></li>
-      <li><a href="https://olhovivoabc.github.io/RIT/"><h3>RITs</h3><p>Acompanhamento dos técnicos e qualidade das instalações, com meta semanal. Pede login.</p><svg aria-hidden="true"><use href="#ir"/></svg></a></li>
-      <li><a href="https://olhovivo-abcmogi.netlify.app/"><h3>Olho VIVO ABC-Mogi</h3><p>Apontamento e gestão de falhas de campo no ABC e em Mogi. Criado por Aislan de Morais.</p><svg aria-hidden="true"><use href="#ir"/></svg></a></li>
-    </ul>
-  </section>
+  <p class="marca">vivo</p>
+  <h1><span>Central</span><span>Olho Vivo</span></h1>
 
-  <section class="bloco" aria-labelledby="t-ind">
-    <h2 id="t-ind">Indicadores</h2>
-    <ul class="lista">
-      <li><a href="https://olhovivoabc.github.io/Producao/"><h3>Gestão de Produção Vivo</h3><p>PU por técnico, TME, abertura de horário e atividades não iniciadas. Pede login.</p><svg aria-hidden="true"><use href="#ir"/></svg></a></li>
-      <li><a href="https://olhovivoabc.github.io/saude-backlog/"><h3>Saúde do Backlog</h3><p>Idade dos reparos GPON, motivos de abertura e primárias concentradas fora de massiva.</p><svg aria-hidden="true"><use href="#ir"/></svg></a></li>
-      <li><a href="https://olhovivoabc.github.io/media-abc-at/"><h3>Entrante Online</h3><p>Volume por hora comparado com a média das quatro últimas semanas.</p><svg aria-hidden="true"><use href="#ir"/></svg></a></li>
-      <li><a href="https://olhovivoabc.github.io/vivomais-campo/"><h3>Status de Adesão</h3><p>Adesão dos técnicos à ferramenta por regional, cluster e gerência.</p><svg aria-hidden="true"><use href="#ir"/></svg></a></li>
+  <!-- data-desenho escolhe a animação do prédio: cabista, rits, olho, producao, backlog, entrante, adesao -->
+  <div id="sites">
+    <div id="luz"></div>
+    <h2 class="grupo">Campo</h2>
+    <ul>
+      <li data-desenho="cabista"><a href="https://olhovivoabc.github.io/projeto-cabista/"><h3>Projeto Cabista</h3><p>Acionamento em campo, triagem, agenda de cada cabista, dashboards e mapa.</p></a></li>
+      <li data-desenho="rits"><a href="https://olhovivoabc.github.io/RIT/"><h3>RITs</h3><p>Qualidade das instalações dos técnicos, com meta semanal. Pede login.</p></a></li>
+      <li data-desenho="olho"><a href="https://olhovivo-abcmogi.netlify.app/"><h3>Olho VIVO ABC-Mogi</h3><p>Apontamento e gestão de falhas de campo. Criado por Aislan de Morais.</p></a></li>
     </ul>
-  </section>
+    <h2 class="grupo">Indicadores</h2>
+    <ul>
+      <li data-desenho="producao"><a href="https://olhovivoabc.github.io/Producao/"><h3>Gestão de Produção Vivo</h3><p>PU por técnico, TME, abertura de horário e não iniciadas. Pede login.</p></a></li>
+      <li data-desenho="backlog"><a href="https://olhovivoabc.github.io/saude-backlog/"><h3>Saúde do Backlog</h3><p>Idade dos reparos GPON, motivos de abertura e primárias fora de massiva.</p></a></li>
+      <li data-desenho="entrante"><a href="https://olhovivoabc.github.io/media-abc-at/"><h3>Entrante Online</h3><p>Volume por hora comparado com a média das quatro últimas semanas.</p></a></li>
+      <li data-desenho="adesao"><a href="https://olhovivoabc.github.io/vivomais-campo/"><h3>Status de Adesão</h3><p>Adesão dos técnicos à ferramenta por regional, cluster e gerência.</p></a></li>
+    </ul>
+  </div>
 
-  <section class="robo" id="robo" aria-labelledby="t-robo">
-    <div class="txt">
-      <h2 id="t-robo">Robô Alerta Down Performance</h2>
-      <p>Consulta os designadores da sua planilha no WebRadius e devolve o status de cada linha em Excel. No primeiro uso, foram 800 casos em cerca de 20 minutos.</p>
-      <a class="baixar" href="Alerta_Down_Performance.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Baixar o robô</a>
-      <p class="nota">Versão 3.0.4 para Windows. Precisa de Python 3.10 ou mais novo, Chrome ou Edge e rede corporativa ou VPN.</p>
-    </div>
-    <ol class="passos">
-      <li><div><b>Extraia o arquivo .zip</b><br><span>Clique com o botão direito nele e escolha Extrair Tudo.</span></div></li>
-      <li><div><b>Abra o Instalar.bat</b><br><span>Só na primeira vez. Ele pede o endereço do WebRadius; se não tiver, fale com o Rafael.</span></div></li>
-      <li><div><b>Abra pelo atalho na área de trabalho</b><br><span>Escolha a planilha .xlsx com a coluna DESIGNATOR ou DESIGNADOR.</span></div></li>
-      <li><div><b>Entre com o seu acesso e inicie</b><br><span>A senha não fica gravada. O resultado sai na pasta storage/data.</span></div></li>
+  <section id="robo">
+    <h2>Robô Alerta Down Performance</h2>
+    <p>Consulta no WebRadius os designadores da sua planilha e devolve o status de cada linha em Excel.</p>
+    <a class="baixar" href="Alerta_Down_Performance.zip" download>Baixar o robô</a>
+    <p class="nota">Versão 3.0.4 para Windows. Precisa de Python&nbsp;3.10 ou mais novo, Chrome ou Edge, e rede corporativa ou VPN.</p>
+    <ol>
+      <li><b>Extraia o arquivo .zip</b><span>Clique nele com o botão direito e escolha Extrair Tudo.</span></li>
+      <li><b>Abra o Instalar.bat</b><span>Só na primeira vez. Ele pede o endereço do WebRadius. Se você não tem, peça ao Rafael.</span></li>
+      <li><b>Abra pelo atalho na área de trabalho</b><span>Escolha a planilha .xlsx com a coluna DESIGNATOR ou DESIGNADOR.</span></li>
+      <li><b>Entre com o seu acesso e inicie</b><span>A senha não fica gravada. O resultado sai na pasta storage/data.</span></li>
     </ol>
   </section>
 </main>
-
 <footer>Desenvolvido e atualizado por: Rafael Lopes</footer>
 
-<script src="feixe.js"></script>
 <script>
-// sete fibras, uma para cada site, chegando à base da capa
-feixe(document.getElementById('fibras'), {
-  alvos: r => Array.from({length: 7}, (_, i) => ({x: r.width * (r.width < 800 ? .3 + i * .09 : .54 + i * .055), y: r.height + 6})),
-  forcas: [.5, .75, .45, .9, .6, 1, .5, .8]
+/* ===== Os desenhos. Cada um responde, para a janela (x, y) de uma área 17 x 17 no tempo t,
+   0 apagada, 1 branca, 2 magenta, 3 lilás, 4 lilás fraco. olhar = direção do mouse, de -1 a 1. ===== */
+const SUBINDO = [
+  ['1..222.....','1.22222....','11.333.....','.11111111..','..11111.1..','..11111.1..','..33333....','..11.1111..','..11...11..','.111.......'],
+  null,
+  ['1..222.....','1.22222....','11.333.....','.1111111111','..11111....','..11111....','..33333....','..11.11....','..11.11....','.111.111...']]; // [1] é o espelho do [0], feito logo abaixo
+SUBINDO[1] = SUBINDO[0].map(l => [...l.slice(0, 9)].reverse().join('') + '..');
+const GENTE = ['.111.','.111.','.....','.111.','11111','11111'];
+const OLHO = ['........1........','..1.....1.....1..','...1.........1...','.....1111111.....','...11111111111...','..1111.....1111..','.111.........111.','111...........111','11.............11','.11...........11.','..111.......111..','....111...111....','......11111......'];
+const DENTRO = {5: 2, 6: 4, 7: 5, 8: 6, 9: 5, 10: 3, 11: 1}; // meia largura do branco do olho em cada linha
+const CORACAO = ['..1111.....1111..','.111111...111111.','11111111.11111111','11111111111111111','11111111111111111','11111111111111111','11111111111111111','.111111111111111.','..1111111111111..','...11111111111...','....111111111....','.....1111111.....','......11111......','.......111.......','........1........'];
+const PULSO = [6, 6, 6, 6, 6, 4, 2, 5, 8, 10, 7, 6, 6, 6, 6, 6, 6];
+const MEDIA = [5, 8, 12, 9, 12, 7], REAL = [4, 10, 10, 11, 15, 6];
+const pega = (s, x, y) => s[y] && s[y][x] && s[y][x] !== '.' ? +s[y][x] : 0;
+const olhar = {x: 0, y: 0};
+const DESENHOS = {
+  cabista(x, y, t){
+    const c = t % 8, sobe = c < 3 ? c / 3 : c < 5.5 ? 1 : c < 7.5 ? 1 - (c - 5.5) / 2 : 0;
+    const py = Math.round(7 - 5 * sobe), parado = c >= 3 && c < 5.5;
+    const h = pega(SUBINDO[parado ? 2 : c >= 7.5 ? 0 : Math.floor(t * 4) % 2], x, y - py);
+    if(h) return h;
+    if(x === 0 || x === 8 || (x < 8 && y % 3 === 1)) return 4; // escada
+    if(x >= 11 && y >= 4 && y <= 8) return x > 11 && x < 16 && y > 4 && y < 8 ? (parado && Math.floor(t * 6) % 2 ? 2 : 0) : 1; // caixa
+    if(x === 13 || x === 14) return 3; // poste
+    return y === 1 && x > 10 ? 3 : y === 0 && (x === 11 || x === 16) ? 1 : 0;
+  },
+  rits(x, y, t){
+    const c = t % 5.5, i = Math.floor(y / 6), v = y - i * 6;
+    if(i > 2 || v > 4) return 0;
+    if(x >= 8) return v === 1 || (v === 3 && x < 14) ? 3 : 0;
+    const k = [2, 3, 2, 1, 0][x - 1];
+    return k !== undefined && (v === k || v === k + 1) && c > .5 + i * .9 + x * .06 ? (c < .9 + i * .9 ? 2 : 1) : 0;
+  },
+  olho(x, y, t){
+    const l = y - 2, dx = x - 8, m = DENTRO[l];
+    if(t % 4.2 > 4) return l >= 9 ? pega(OLHO, x, l) : 0; // pisca
+    if(m !== undefined && Math.abs(dx) <= m){
+      const ix = dx - Math.round(olhar.x * 2), iy = l - 8 - Math.round(olhar.y), r = Math.hypot(ix, iy);
+      return ix === -1 && iy === -1 ? 1 : r < 1.2 ? 0 : r < 3.3 ? 2 : 4;
+    }
+    return pega(OLHO, x, l);
+  },
+  producao(x, y, t){
+    const dx = x - 8, dy = y - 9.5, r = Math.hypot(dx, dy);
+    if(y < 2) return Math.abs(dx) < 2 && y === 0 || dx === 0 ? 1 : 0;
+    if(r > 7.6) return 0;
+    if(r > 6.2) return 1;
+    const volta = (t % 5) / 5 * Math.PI * 2, a = (Math.atan2(dx, -dy) + Math.PI * 2) % (Math.PI * 2);
+    if(r < 1) return 2;
+    const d = Math.abs(((a - volta + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
+    return d * r < .75 ? 2 : a < volta ? 4 : 0;
+  },
+  backlog(x, y, t){
+    const b = t % 1.3, s = b < .16 || (b > .3 && b < .44) ? 1 : 1.17; // bate duas vezes e descansa
+    const l = y - 1, v = x, cabeca = (t * 9) % 24;
+    const a = PULSO[v], p = PULSO[Math.max(0, v - 1)];
+    if((l === a || (l > Math.min(a, p) && l < Math.max(a, p))) && v <= cabeca && v > cabeca - 17) return 1;
+    return pega(CORACAO, Math.round(8 + (x - 8) * s), Math.round(6 + (l - 6) * s)) ? 2 : 0;
+  },
+  entrante(x, y, t){
+    const c = t % 6, i = Math.floor(x / 3), alt = 16 - y;
+    if(alt === MEDIA[i]) return 3; // média das quatro semanas
+    if(x % 3 === 2) return 0;
+    const sobe = Math.min(1, Math.max(0, (c - i * .5) / .6)), real = Math.round(REAL[i] * sobe * (c > 5.6 ? (6 - c) / .4 : 1));
+    return alt < real ? (alt > MEDIA[i] ? 2 : 1) : 0; // magenta: passou da média
+  },
+  adesao(x, y, t){
+    const c = t % 6, col = Math.floor(x / 6), lin = Math.floor((y - 1) / 8), i = lin * 3 + col, n = c * 1.6;
+    if(y < 1 || lin > 1) return 0;
+    const novo = i < n && i >= n - 1, pulo = novo && n - i < .45 ? 1 : 0;
+    if(!pega(GENTE, x % 6, y - 1 - lin * 8 - 1 + pulo)) return 0;
+    return i >= n ? 4 : novo ? 2 : 1;
+  },
+  robo(x, y, t){
+    if(x === 8 && y < 3) return y === 0 ? (t % 1 < .5 ? 2 : 3) : 1;
+    if((x === 0 || x === 16) && y > 6 && y < 11) return 3;
+    if(x < 1 || x > 15 || y < 3 || y > 15 || ((x === 1 || x === 15) && (y === 3 || y === 15))) return 0;
+    const pisca = t % 3.6 > 3.45;
+    for(const ox of [3, 10]) if(x >= ox && x < ox + 4 && y >= 6 && y < 10){
+      if(pisca) return y === 8 ? 0 : 1;
+      const px = ox + 1 + Math.round(olhar.x), py = 7 + Math.round(olhar.y);
+      return x >= px && x < px + 2 && y >= py && y < py + 2 ? 2 : 0;
+    }
+    if((y === 12 && (x === 4 || x === 12)) || (y === 13 && x >= 5 && x <= 11)) return 0; // sorriso
+    return 1;
+  }
+};
+
+/* ===== O prédio ===== */
+const cv = document.getElementById('predio'), cx = cv.getContext('2d');
+const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const COR = [[84, 0, 128], [255, 255, 255], [230, 0, 126], [196, 130, 236], [134, 54, 180]];
+let W, H, P, Q, colunas, linhas, gx, gy, estreito, janelas = [], cena = 'cabista', mouse = null;
+
+function medir(){
+  const r = cv.getBoundingClientRect(), D = Math.min(devicePixelRatio || 1, 2);
+  W = r.width; H = r.height; estreito = innerWidth <= 900;
+  cv.width = W * D; cv.height = H * D; cx.setTransform(D, 0, 0, D, 0, 0);
+  const lado = estreito ? W : W * .46;
+  P = Math.max(9, Math.min(lado / 19, H / (estreito ? 19.5 : 21) / 1.12, 44)); P = W / Math.ceil(W / P); Q = P * 1.12;
+  colunas = Math.ceil(W / P) + 1; linhas = Math.ceil(H / Q) + 1;
+  gx = Math.round((W - lado / 2) / P - 8.5); gy = Math.max(1, Math.round(H / Q / 2 - 8.5));
+  janelas = [];
+  for(let y = 0; y < linhas; y++) for(let x = 0; x < colunas; x++)
+    janelas.push({x, y, cor: COR[0].slice(), cena, troca: 0, calor: 0, acesa: 0, modo: Math.random(), pessoa: 0});
+}
+function trocaCena(nova){
+  if(nova === cena) return;
+  cena = nova; const agora = performance.now();
+  // cada morador liga a sua luz no seu tempo
+  for(const j of janelas) j.troca = agora + (calmo ? 0 : Math.random() * 420);
+}
+function quadro(agora){
+  const t = calmo ? 2.6 : agora / 1000;
+  cx.fillStyle = '#660099'; cx.fillRect(0, 0, W, H);
+  if(!mouse && !calmo){ olhar.x = Math.sin(t * .9); olhar.y = Math.sin(t * 1.7) * .6; } // sem mouse, olha em volta
+  if(!calmo) for(let i = 0; i < 3; i++) if(Math.random() < .5){ const j = janelas[Math.random() * janelas.length | 0]; if(!sobTexto(j)) j.acesa = j.acesa > agora ? 0 : agora + 2500 + Math.random() * 9000; }
+  const lw = P * .7, lh = Q * .74, mx = (P - lw) / 2, my = (Q - lh) / 2;
+  for(const j of janelas){
+    if(j.troca && agora >= j.troca){ j.cena = cena; j.troca = 0; }
+    const X = j.x * P, Y = j.y * Q, texto = sobTexto(j);
+    if(mouse){ const d = Math.hypot(X + P / 2 - mouse.x, Y + Q / 2 - mouse.y); if(d < P * 2.1) j.calor = Math.max(j.calor, 1 - d / (P * 3)); }
+    const dx = j.x - gx, dy = j.y - gy;
+    let k = dx >= 0 && dx < 17 && dy >= 0 && dy < 17 ? DESENHOS[j.cena](dx, dy, t) : 0;
+    const ambiente = !k && j.acesa > agora && !(dx > -2 && dx < 18 && dy > -2 && dy < 18);
+    let alvo = COR[k];
+    if(ambiente) alvo = COR[4];
+    if(!k && j.calor > .03){ const f = j.calor * (texto ? .3 : .85); alvo = alvo.map((c, i) => c + (COR[3][i] - c) * f); }
+    if(texto && j.calor < .03) alvo = [94, 0, 142];
+    j.calor *= .955;
+    const v = dx >= 0 && dx < 17 && dy >= 0 && dy < 17 ? .55 : j.calor > .3 ? .34 : .16;
+    for(let i = 0; i < 3; i++) j.cor[i] += (alvo[i] - j.cor[i]) * (calmo ? 1 : v);
+    cx.fillStyle = `rgb(${j.cor[0] | 0},${j.cor[1] | 0},${j.cor[2] | 0})`;
+    cx.fillRect(X + mx, Y + my, lw, lh);
+    if(ambiente && j.modo < .4){ cx.fillStyle = '#54007f'; cx.fillRect(X + mx, Y + my, lw, lh * (.25 + j.modo)); } // persiana
+    if(j.pessoa > agora || (ambiente && j.modo > .86)){ // alguém na janela
+      const cxp = X + P / 2, b = Y + my + lh, aceno = j.pessoa > agora ? Math.sin(agora / 90) : 0;
+      if(j.pessoa > agora){ cx.fillStyle = '#fff'; cx.fillRect(X + mx, Y + my, lw, lh); }
+      cx.fillStyle = '#54007f'; cx.beginPath(); cx.arc(cxp, b - lh * .5, lh * .15, 0, 7); cx.fill();
+      cx.fillRect(cxp - lw * .24, b - lh * .32, lw * .48, lh * .32);
+      if(j.pessoa > agora){ cx.strokeStyle = '#54007f'; cx.lineWidth = lw * .13; cx.beginPath(); cx.moveTo(cxp + lw * .2, b - lh * .26); cx.lineTo(cxp + lw * (.34 + aceno * .08), b - lh * .72); cx.stroke(); }
+    }
+    cx.fillStyle = '#660099'; cx.fillRect(X + P / 2 - .5, Y + my, 1, lh); // folha da janela
+  }
+}
+const sobTexto = j => !estreito && j.x * P < W * .53;
+let ultimo = 0;
+function laco(a){ if(a - ultimo > 30){ ultimo = a; quadro(a); } requestAnimationFrame(laco); }
+
+/* ===== Ligação com a lista ===== */
+const itens = [...document.querySelectorAll('#sites li')], luz = document.getElementById('luz'), sites = document.getElementById('sites'), robo = document.getElementById('robo');
+let ativo = -1, ultimaAcao = -1e9;
+function ativa(i){
+  ativo = i;
+  itens.forEach((li, n) => li.classList.toggle('ativo', n === i));
+  if(i < 0){ luz.classList.remove('on'); return; }
+  const a = itens[i].getBoundingClientRect(), s = sites.getBoundingClientRect();
+  luz.style.transform = `translateY(${a.top - s.top}px)`; luz.style.height = a.height + 'px'; luz.classList.add('on');
+  trocaCena(itens[i].dataset.desenho);
+}
+const noRobo = () => robo.getBoundingClientRect().top < innerHeight * .55;
+function pelaRolagem(){
+  if(noRobo()){ ativa(-1); trocaCena('robo'); return true; }
+  if(estreito){
+    const linha = cv.getBoundingClientRect().bottom + (innerHeight - H) * .35; let m = 0, melhor = 1e9;
+    itens.forEach((li, i) => { const r = li.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - linha); if(d < melhor){ melhor = d; m = i; } });
+    if(m !== ativo) ativa(m); return true;
+  }
+  if(ativo < 0) ativa(0);
+  return false;
+}
+itens.forEach((li, i) => {
+  li.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse'){ ultimaAcao = performance.now(); ativa(i); } });
+  li.addEventListener('focusin', () => { ultimaAcao = performance.now(); ativa(i); });
 });
+// sem ninguém mexendo, o prédio passeia pelos sites
+setInterval(() => { if(calmo || estreito || document.hidden || noRobo() || performance.now() - ultimaAcao < 9000 || sites.querySelector('li:hover')) return; ativa((ativo + 1) % itens.length); }, 4600);
+
+addEventListener('pointermove', e => {
+  const r = cv.getBoundingClientRect(); mouse = {x: e.clientX - r.left, y: e.clientY - r.top};
+  const c = {x: (gx + 8.5) * P, y: (gy + 8.5) * Q};
+  olhar.x = Math.max(-1, Math.min(1, (mouse.x - c.x) / (W * .3))); olhar.y = Math.max(-1, Math.min(1, (mouse.y - c.y) / (H * .4)));
+}, {passive: true});
+document.documentElement.addEventListener('pointerleave', () => { mouse = null; });
+addEventListener('pointerup', e => { if(e.pointerType !== 'mouse') setTimeout(() => { mouse = null; }, 200); }, {passive: true});
+// clicou numa janela, alguém aparece e acena
+addEventListener('click', e => {
+  if(e.target.closest('a')) return;
+  const r = cv.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / P), y = Math.floor((e.clientY - r.top) / Q);
+  const j = janelas.find(j => j.x === x && j.y === y); if(j && !sobTexto(j)) j.pessoa = performance.now() + 3500;
+});
+addEventListener('scroll', pelaRolagem, {passive: true});
+let espera; addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => { medir(); const i = ativo; pelaRolagem(); if(ativo >= 0) ativa(i < 0 ? 0 : ativo); if(calmo) quadro(0); }, 120); });
+// se o aparelho mexer só na barra do navegador, a altura muda sem resize da largura
+medir(); pelaRolagem(); if(ativo < 0 && !noRobo()) ativa(0);
+if(document.fonts) document.fonts.ready.then(() => { if(ativo >= 0) ativa(ativo); });
+if(calmo){ for(const j of janelas) j.cena = cena; quadro(0); addEventListener('scroll', () => quadro(performance.now()), {passive: true}); itens.forEach(li => { li.addEventListener('pointerenter', () => quadro(performance.now())); li.addEventListener('focusin', () => quadro(performance.now())); }); }
+else requestAnimationFrame(laco);
 </script>
 </body>
 </html>
