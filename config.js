@@ -1,13 +1,12 @@
-/* Cole aqui o bloco firebaseConfig do projeto criado para os pedidos (veja o LEIA-ME-PEDIDOS.txt).
-   Estes valores são públicos por natureza: quem protege os pedidos são as regras do firestore.rules.
-   Enquanto estiver vazio, o botão "Quero pedir uma automação" não aparece no site. */
+// Ligação do site com o Firebase (projeto Central Pedidos).
+// Esta chave é pública por natureza: quem protege os pedidos são as regras (firestore.rules).
 const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyCNKA1Zm5QJUwmG8-lhUgbDS4wjKdEE9ww",
+  authDomain: "central-pedidos-25002.firebaseapp.com",
+  projectId: "central-pedidos-25002",
+  storageBucket: "central-pedidos-25002.firebasestorage.app",
+  messagingSenderId: "144492790795",
+  appId: "1:144492790795:web:826b6b009633a91d25f30e"
 };
 
 // Quem lê os pedidos. Se trocar aqui, troque também no firestore.rules.
