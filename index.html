@@ -44,6 +44,11 @@ h1 span{display:block}
 #ideia .volta{background:transparent;color:var(--roxo);min-height:52px;font-size:1.0625rem;padding:14px 12px;text-decoration:underline;text-underline-offset:4px}
 #ideia button:focus-visible{outline-color:var(--roxo)}
 #ideia .pede:disabled{opacity:.6;cursor:default}
+#portal{margin-top:14px}
+#portal a{display:inline-block;padding:13px 26px;border:2px solid #fff;border-radius:10px;background:var(--roxo);text-decoration:none;transition:background .15s,color .15s,scale .15s}
+#portal a:active{scale:.97}
+#portal b{display:block;font-weight:800;font-size:1.25rem;line-height:1.2;letter-spacing:-.01em}
+#portal span{display:block;margin-top:3px;font-size:.9375rem}
 .isca{position:absolute;left:-9999px}
 #sites{position:relative}
 #luz{position:absolute;left:-20px;right:0;top:0;height:0;border-radius:10px;background:var(--magenta);transition:transform .32s cubic-bezier(.3,1.25,.5,1),height .32s;opacity:0}
@@ -72,7 +77,7 @@ h1 span{display:block}
 footer a[hidden]{display:none}
 footer a{pointer-events:auto;display:inline-block;padding:8px 0}
 footer{padding-bottom:32px;font-size:.875rem;color:var(--claro)}
-@media(hover:hover){#pedir>.pede:hover{background:var(--magenta);color:#fff}#ideia .envia:hover{background:#bf0069}#sites .baixar:hover{background:#2b0042;color:#fff}}
+@media(hover:hover){#portal a:hover{background:#fff;color:var(--roxo)}#pedir>.pede:hover{background:var(--magenta);color:#fff}#ideia .envia:hover{background:#bf0069}#sites .baixar:hover{background:#2b0042;color:#fff}}
 
 @media(max-width:900px){
   body{display:block}
@@ -84,6 +89,7 @@ footer{padding-bottom:32px;font-size:.875rem;color:var(--claro)}
   #ideia{margin:0 -8px;padding:20px 20px 24px}
   #ideia .dois{grid-template-columns:minmax(0,1fr)}
   .pede{width:100%}
+  #portal a{display:block;text-align:center}
   #luz{left:-12px;right:-12px}
   #sites li a{margin:0 -12px;padding:14px 12px 16px}
   #robo{padding-top:72px}
@@ -115,6 +121,8 @@ footer{padding-bottom:32px;font-size:.875rem;color:var(--claro)}
       </div>
     </form>
   </div>
+
+  <p id="portal"><a href="portal.html"><b>Portal ABC</b><span>Sistemas, acessos, BI e dicas de Excel</span></a></p>
 
   <!-- data-desenho escolhe a animação do prédio: cabista, rits, olho, validacao, producao, backlog,
        entrante, adesao, robo, certificacao, gestao, wfm, consolidado -->
