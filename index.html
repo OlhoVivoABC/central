@@ -74,7 +74,7 @@ footer{padding-bottom:32px;font-size:.875rem;color:var(--claro)}
   <h1><span>Central</span><span>Olho Vivo</span></h1>
 
   <!-- data-desenho escolhe a animação do prédio: cabista, rits, olho, validacao, producao, backlog,
-       entrante, adesao, robo, certificacao, gestao, wfm -->
+       entrante, adesao, robo, certificacao, gestao, wfm, consolidado -->
   <div id="sites">
     <div id="luz"></div>
     <h2 class="grupo">Campo</h2>
@@ -96,9 +96,10 @@ footer{padding-bottom:32px;font-size:.875rem;color:var(--claro)}
     <h2 class="grupo">Robôs</h2>
     <ul class="robos">
       <li data-desenho="robo" data-robo="alerta" data-versao="3.0.4"><h3>Alerta Down Performance</h3><p>Consulta no WebRadius os designadores da sua planilha e devolve o status de cada linha em Excel.</p><a class="baixar" href="Alerta_Down_Performance.zip" download>Baixar</a></li>
-      <li data-desenho="certificacao" data-robo="certificacao"><h3>Certificação Vivo</h3><p>Lê autenticação, potência e serial de cada designador no SDU e diz se está certificado.</p><a class="baixar" download hidden>Baixar</a></li>
-      <li data-desenho="gestao" data-robo="gestao"><h3>Certificação Gestão</h3><p>O Certificação com o que a gestão pediu: refaz só as falhas, guarda o resultado e lê a potência da OLT.</p><a class="baixar" download hidden>Baixar</a></li>
-      <li data-desenho="wfm" data-robo="wfm"><h3>Consulta WFM</h3><p>Consulta no WFM as ordens da sua lista de PONs e conta quantas estão em cada status.</p><a class="baixar" download hidden>Baixar</a></li>
+      <li data-desenho="certificacao" data-robo="certificacao" data-versao="3.1"><h3>Certificação Vivo</h3><p>Lê autenticação, potência e serial de cada designador no SDU, diz se está certificado e reenvia só as falhas.</p><a class="baixar" href="Certificacao_Vivo_3_1.zip" download>Baixar</a></li>
+      <li data-desenho="gestao" data-robo="gestao" data-versao="2.0"><h3>Certificação Gestão</h3><p>Faz o que o Certificação Vivo faz e também lê a potência da OLT, com cor para o que está atenuado.</p><a class="baixar" href="Certificacao_Gestao_2_0.zip" download>Baixar</a></li>
+      <li data-desenho="wfm" data-robo="wfm" data-versao="2.0"><h3>Consulta WFM</h3><p>Consulta no WFM as ordens da sua lista de PONs e conta quantas estão em cada status.</p><a class="baixar" href="Consulta_WFM_2_0.zip" download>Baixar</a></li>
+      <li data-desenho="consolidado" data-robo="consolidado" data-versao="1.1"><h3>Consolidado de Atividades</h3><p>Junta as exportações diárias de uma pasta em uma base só, com os filtros e as fórmulas do Power Query.</p><a class="baixar" href="Consolidado_Atividades_1_1.zip" download>Baixar</a></li>
     </ul>
   </div>
 
@@ -106,10 +107,10 @@ footer{padding-bottom:32px;font-size:.875rem;color:var(--claro)}
     <h2>Como instalar um robô</h2>
     <p>Os passos são os mesmos para todos, em um computador com Windows, na rede corporativa ou VPN.</p>
     <ol>
-      <li><b>Extraia o arquivo .zip</b><span>Clique nele com o botão direito e escolha Extrair Tudo.</span></li>
-      <li><b>Abra o Instalar.bat</b><span>Só na primeira vez. Se ele pedir um endereço que você não tem, fale com o Rafael.</span></li>
-      <li><b>Abra pelo atalho na área de trabalho</b><span>Escolha a planilha com os designadores ou as PONs.</span></li>
-      <li><b>Entre com o seu acesso e inicie</b><span>A senha não fica gravada.</span></li>
+      <li><b>Extraia o arquivo .zip</b><span>Clique nele com o botão direito e escolha Extrair Tudo, em uma pasta fora do OneDrive.</span></li>
+      <li><b>Abra o Instalar.bat</b><span>Só na primeira vez. Se não tiver algum endereço que o robô pedir, fale com o Rafael.</span></li>
+      <li><b>Abra pelo atalho na área de trabalho</b><span>Escolha a planilha com os designadores ou as PONs. No Consolidado, escolha a pasta das exportações.</span></li>
+      <li><b>Entre com o seu acesso e inicie</b><span>A senha não fica gravada. Certificação e Consulta WFM pedem também o endereço do sistema. O Consolidado não pede acesso.</span></li>
     </ol>
   </section>
 </main>
@@ -222,6 +223,17 @@ const DESENHOS = {
     if(i > n) return borda ? 4 : 0;
     return i > n - 1 ? (Math.floor(t * 10) % 2 ? 1 : 3) : [1, 1, 3, 1, 2, 1, 1, 3, 1, 1, 2, 1, 3, 1, 1, 1][i];
   },
+  consolidado(x, y, t){ // as planilhas do dia caem e viram uma base só
+    const c = t % 7, passo = .85, n = Math.min(6, Math.floor(c / passo)), f = Math.min(1, (c % passo) / (passo * .8));
+    const topo = 15 - n * 2; // cada planilha vira uma linha da base
+    if(y === 16) return 1;
+    if(y > topo && x >= 1 && x <= 15) return (15 - y) % 2 ? 0 : x === 1 || x === 2 ? 2 : (x - 3) % 4 === 0 ? 0 : 1;
+    if(n < 6){
+      const v = y - Math.round(-5 + (topo - 1) * f * f), u = x - 5;
+      if(v >= 0 && v < 5 && u >= 0 && u < 7 && y <= topo) return v === 0 ? 2 : v === 2 || u === 3 ? 4 : 3;
+    }
+    return 0;
+  },
   robo(x, y, t){
     if(x === 8 && y < 3) return y === 0 ? (t % 1 < .5 ? 2 : 3) : 1;
     if((x === 0 || x === 16) && y > 6 && y < 11) return 3;
@@ -301,7 +313,7 @@ function laco(a){ if(a - ultimo > 30){ ultimo = a; quadro(a); } requestAnimation
 /* ===== Robôs: sempre a versão mais nova que estiver no repositório ===== */
 const REPO = 'OlhoVivoABC/central';
 const limpo = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\(\d+\)/g, '');
-const qualRobo = n => { n = limpo(n); return /alerta/.test(n) ? 'alerta' : /wfm/.test(n) ? 'wfm' : /gestao/.test(n) ? 'gestao' : /certificacao/.test(n) ? 'certificacao' : ''; };
+const qualRobo = n => { n = limpo(n); return /alerta/.test(n) ? 'alerta' : /wfm/.test(n) ? 'wfm' : /consolidado/.test(n) ? 'consolidado' : /gestao/.test(n) ? 'gestao' : /certificacao/.test(n) ? 'certificacao' : ''; };
 const versaoDe = n => { const m = limpo(n).replace(/\.zip$/, '').match(/\d+(?:[._-]\d+)*/); return m ? m[0].split(/[._-]/).map(Number) : null; };
 const compara = (a, b) => { for(let i = 0; i < 4; i++){ const d = (a[i] || 0) - (b[i] || 0); if(d) return d; } return 0; };
 function mostraRobos(nomes){

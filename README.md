@@ -8,7 +8,7 @@ Site: https://olhovivoabc.github.io/central/
 
 Suba o .zip novo, fechado, em https://github.com/OlhoVivoABC/central/upload/main. A página encontra sozinha a maior versão e troca o botão. O nome do arquivo precisa ter:
 
-- o nome do robô: `Alerta`, `Certificacao_Vivo`, `Certificacao_Gestao` ou `Consulta_WFM`
+- o nome do robô: `Alerta`, `Certificacao_Vivo`, `Certificacao_Gestao`, `Consulta_WFM` ou `Consolidado`
 - o número da versão, por exemplo `Consulta_WFM_2_0_3.zip`
 
 ## Acrescentar um site
