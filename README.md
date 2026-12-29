@@ -1,23 +1,22 @@
 # Central Olho Vivo
 
-Página única com os links de todos os sites da operação e o download do robô Alerta Down Performance.
+Página única com os links dos sites da operação e os robôs para baixar.
 
 Site: https://olhovivoabc.github.io/central/
 
-## Colocar no ar
+## Atualizar um robô
 
-1. Entre no GitHub com a conta OlhoVivoABC e crie um repositório público chamado `central`.
-2. Extraia o .zip e suba todos os arquivos em https://github.com/OlhoVivoABC/central/upload/main e clique em Commit changes.
-   O `Alerta_Down_Performance.zip` que está dentro sobe fechado, sem extrair.
-3. Em Settings > Pages, escolha a branch `main` e salve. O site abre em alguns minutos.
+Suba o .zip novo, fechado, em https://github.com/OlhoVivoABC/central/upload/main. A página encontra sozinha a maior versão e troca o botão. O nome do arquivo precisa ter:
 
-## Atualizar
+- o nome do robô: `Alerta`, `Certificacao_Vivo`, `Certificacao_Gestao` ou `Consulta_WFM`
+- o número da versão, por exemplo `Consulta_WFM_2_0_3.zip`
 
-- **Acrescentar um site:** no `index.html`, copie um `<li>` inteiro, cole abaixo e troque o link, o nome e o texto.
-- **Trocar a versão do robô:** suba o novo arquivo com o mesmo nome, `Alerta_Down_Performance.zip`.
+## Acrescentar um site
+
+No `index.html`, copie um `<li>` inteiro, cole abaixo e troque o link, o nome, o texto e o `data-desenho` (a animação do prédio).
 
 ## Cuidados
 
-O repositório é público. Não suba planilhas, senhas nem o arquivo `endereco.txt` do robô, que guarda o endereço interno do WebRadius.
+O repositório é público. Não suba planilhas, senhas nem robôs com endereço interno escrito no código.
 
 Desenvolvido e atualizado por: Rafael Lopes

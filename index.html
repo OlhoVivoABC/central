@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Central Olho Vivo</title>
-<meta name="description" content="Os sites da operação e o robô Alerta Down Performance.">
+<meta name="description" content="Os sites e os robôs da operação.">
 <meta name="theme-color" content="#660099">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23660099'/%3E%3Cpath d='M6 5h8v9H6zM18 18h8v9h-8zM6 18h8v9H6z' fill='%23fff'/%3E%3Cpath d='M18 5h8v9h-8z' fill='%23e6007e'/%3E%3C/svg%3E">
 <style>
@@ -20,7 +20,7 @@ a{color:inherit;-webkit-tap-highlight-color:transparent}
 
 #predio{position:fixed;inset:0;width:100%;height:100%;display:block}
 main,footer{position:relative;width:min(52%,760px);padding-left:var(--margem);pointer-events:none}
-main a{pointer-events:auto}
+main a,#sites li{pointer-events:auto}
 .marca{padding-top:32px;font-weight:800;font-size:1.75rem;letter-spacing:-.04em;line-height:1}
 h1{margin-top:clamp(48px,11vh,112px);font-weight:850;font-stretch:112%;font-size:clamp(3rem,7.4vw,7.25rem);line-height:.92;letter-spacing:-.045em}
 h1 span{display:block}
@@ -35,20 +35,23 @@ h1 span{display:block}
 #sites p{margin-top:4px;color:var(--claro);text-wrap:pretty}
 #sites li.ativo p{color:#fff}
 
-#robo{padding:120px 0 72px}
-#robo h2{font-weight:850;font-stretch:110%;font-size:clamp(2.25rem,4.4vw,4rem);line-height:.98;letter-spacing:-.04em;text-wrap:balance}
-#robo p{margin-top:20px;max-width:34rem;font-size:1.125rem;text-wrap:pretty}
-.baixar{display:inline-block;margin-top:28px;padding:18px 32px;border-radius:10px;background:#fff;color:var(--roxo);font-weight:800;font-size:1.25rem;line-height:1.2;text-decoration:none;transition:background .15s,color .15s,scale .15s}
+.robos li{padding:18px 20px 22px 0}
+#sites .baixar{display:inline-block;margin:14px 0 0;padding:12px 22px;border-radius:8px;background:#fff;color:var(--roxo);font-weight:800;font-size:1.0625rem;line-height:1.25;text-decoration:none;transition:background .15s,color .15s,scale .15s}
 .baixar:active{scale:.96}
-#robo .nota{font-size:1rem;color:var(--claro)}
-#robo ol{margin-top:36px;max-width:36rem;counter-reset:p}
+#sites .falta{margin-top:12px;font-weight:700;color:#fff}
+[hidden]{display:none!important}
+
+#robo{padding:96px 0 72px}
+#robo h2{font-weight:850;font-stretch:110%;font-size:clamp(2rem,3.6vw,3.25rem);line-height:1;letter-spacing:-.04em;text-wrap:balance}
+#robo p{margin-top:16px;max-width:34rem;text-wrap:pretty}
+#robo ol{margin-top:32px;max-width:36rem;counter-reset:p}
 #robo li{counter-increment:p;position:relative;padding-left:44px}
 #robo li+li{margin-top:18px}
 #robo li::before{content:counter(p);position:absolute;left:0;top:-5px;font-weight:850;font-size:1.75rem;line-height:1.2}
 #robo b{display:block;font-weight:750}
 #robo li span{display:block;color:var(--claro);text-wrap:pretty}
 footer{padding-bottom:32px;font-size:.875rem;color:var(--claro)}
-@media(hover:hover){.baixar:hover{background:var(--magenta);color:#fff}}
+@media(hover:hover){#sites .baixar:hover{background:#2b0042;color:#fff}}
 
 @media(max-width:900px){
   body{display:block}
@@ -59,7 +62,7 @@ footer{padding-bottom:32px;font-size:.875rem;color:var(--claro)}
   .grupo{margin-top:40px}
   #luz{left:-12px;right:-12px}
   #sites li a{margin:0 -12px;padding:14px 12px 16px}
-  #robo{padding-top:80px}
+  #robo{padding-top:72px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -70,7 +73,8 @@ footer{padding-bottom:32px;font-size:.875rem;color:var(--claro)}
   <p class="marca">vivo</p>
   <h1><span>Central</span><span>Olho Vivo</span></h1>
 
-  <!-- data-desenho escolhe a animação do prédio: cabista, rits, olho, producao, backlog, entrante, adesao -->
+  <!-- data-desenho escolhe a animação do prédio: cabista, rits, olho, validacao, producao, backlog,
+       entrante, adesao, robo, certificacao, gestao, wfm -->
   <div id="sites">
     <div id="luz"></div>
     <h2 class="grupo">Campo</h2>
@@ -78,26 +82,34 @@ footer{padding-bottom:32px;font-size:.875rem;color:var(--claro)}
       <li data-desenho="cabista"><a href="https://olhovivoabc.github.io/projeto-cabista/"><h3>Projeto Cabista</h3><p>Acionamento em campo, triagem, agenda de cada cabista, dashboards e mapa.</p></a></li>
       <li data-desenho="rits"><a href="https://olhovivoabc.github.io/RIT/"><h3>RITs</h3><p>Qualidade das instalações dos técnicos, com meta semanal. Pede login.</p></a></li>
       <li data-desenho="olho"><a href="https://olhovivo-abcmogi.netlify.app/"><h3>Olho VIVO ABC-Mogi</h3><p>Apontamento e gestão de falhas de campo. Criado por Aislan de Morais.</p></a></li>
+      <li data-desenho="validacao"><a href="https://olhovivoabc.github.io/Validacao/"><h3>Validação Certificação Vivo</h3><p>Por que a certificação falhou, a potência medida e se precisa de visita. Pede login.</p></a></li>
     </ul>
     <h2 class="grupo">Indicadores</h2>
     <ul>
-      <li data-desenho="producao"><a href="https://olhovivoabc.github.io/Producao/"><h3>Gestão de Produção Vivo</h3><p>PU por técnico, TME, abertura de horário e não iniciadas. Pede login.</p></a></li>
+      <li data-desenho="producao"><a href="https://olhovivoabc.github.io/Producao/"><h3>Gestão de Produção Vivo</h3><p>PU, TME, abertura de horário, não iniciadas, B2B e Cliente V. Pede login.</p></a></li>
       <li data-desenho="backlog"><a href="https://olhovivoabc.github.io/saude-backlog/"><h3>Saúde do Backlog</h3><p>Idade dos reparos GPON, motivos de abertura e primárias fora de massiva.</p></a></li>
       <li data-desenho="entrante"><a href="https://olhovivoabc.github.io/media-abc-at/"><h3>Entrante Online</h3><p>Volume por hora comparado com a média das quatro últimas semanas.</p></a></li>
       <li data-desenho="adesao"><a href="https://olhovivoabc.github.io/vivomais-campo/"><h3>Status de Adesão</h3><p>Adesão dos técnicos à ferramenta por regional, cluster e gerência.</p></a></li>
     </ul>
+    <!-- Robôs: a página procura no repositório o .zip de maior versão de cada um (data-robo) e troca o botão sozinha.
+         href e data-versao valem só se essa busca não responder. Robô sem .zip publicado mostra o aviso. -->
+    <h2 class="grupo">Robôs</h2>
+    <ul class="robos">
+      <li data-desenho="robo" data-robo="alerta" data-versao="3.0.4"><h3>Alerta Down Performance</h3><p>Consulta no WebRadius os designadores da sua planilha e devolve o status de cada linha em Excel.</p><a class="baixar" href="Alerta_Down_Performance.zip" download>Baixar</a></li>
+      <li data-desenho="certificacao" data-robo="certificacao"><h3>Certificação Vivo</h3><p>Lê autenticação, potência e serial de cada designador no SDU e diz se está certificado.</p><a class="baixar" download hidden>Baixar</a></li>
+      <li data-desenho="gestao" data-robo="gestao"><h3>Certificação Gestão</h3><p>O Certificação com o que a gestão pediu: refaz só as falhas, guarda o resultado e lê a potência da OLT.</p><a class="baixar" download hidden>Baixar</a></li>
+      <li data-desenho="wfm" data-robo="wfm"><h3>Consulta WFM</h3><p>Consulta no WFM as ordens da sua lista de PONs e conta quantas estão em cada status.</p><a class="baixar" download hidden>Baixar</a></li>
+    </ul>
   </div>
 
   <section id="robo">
-    <h2>Robô Alerta Down Performance</h2>
-    <p>Consulta no WebRadius os designadores da sua planilha e devolve o status de cada linha em Excel.</p>
-    <a class="baixar" href="Alerta_Down_Performance.zip" download>Baixar o robô</a>
-    <p class="nota">Versão 3.0.4 para Windows. Precisa de Python&nbsp;3.10 ou mais novo, Chrome ou Edge, e rede corporativa ou VPN.</p>
+    <h2>Como instalar um robô</h2>
+    <p>Os passos são os mesmos para todos, em um computador com Windows, na rede corporativa ou VPN.</p>
     <ol>
       <li><b>Extraia o arquivo .zip</b><span>Clique nele com o botão direito e escolha Extrair Tudo.</span></li>
-      <li><b>Abra o Instalar.bat</b><span>Só na primeira vez. Ele pede o endereço do WebRadius. Se você não tem, peça ao Rafael.</span></li>
-      <li><b>Abra pelo atalho na área de trabalho</b><span>Escolha a planilha .xlsx com a coluna DESIGNATOR ou DESIGNADOR.</span></li>
-      <li><b>Entre com o seu acesso e inicie</b><span>A senha não fica gravada. O resultado sai na pasta storage/data.</span></li>
+      <li><b>Abra o Instalar.bat</b><span>Só na primeira vez. Se ele pedir um endereço que você não tem, fale com o Rafael.</span></li>
+      <li><b>Abra pelo atalho na área de trabalho</b><span>Escolha a planilha com os designadores ou as PONs.</span></li>
+      <li><b>Entre com o seu acesso e inicie</b><span>A senha não fica gravada.</span></li>
     </ol>
   </section>
 </main>
@@ -177,6 +189,39 @@ const DESENHOS = {
     if(!pega(GENTE, x % 6, y - 1 - lin * 8 - 1 + pulo)) return 0;
     return i >= n ? 4 : novo ? 2 : 1;
   },
+  validacao(x, y, t){ // medidor de potência
+    const dx = x - 8, dy = y - 11, r = Math.hypot(dx, dy), a = Math.atan2(-dy, dx), forca = .5 + .42 * Math.sin(t * 1.3) * Math.cos(t * .55);
+    if(y >= 14) return y < 16 && x >= 4 && x <= 12 ? ((x - 4) / 8 <= forca ? (forca < .36 ? 2 : 1) : 4) : 0;
+    if(dy > 0) return 0;
+    if(r > 6.4 && r < 8.6) return a > 2.05 ? 2 : a > 1.2 ? 3 : 1;
+    if(r < 1.3) return 1;
+    const alvo = Math.PI * (1 - forca), d = Math.abs(a - alvo);
+    return r < 5.8 && d * r < .7 ? 1 : 0;
+  },
+  certificacao(x, y, t){ // selo com a fita
+    const c = t % 5, dx = x - 8, dy = y - 6, r = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
+    if(r < 5.4){
+      const k = [[4, 6], [5, 7], [6, 8], [7, 9], [8, 8], [9, 7], [10, 6], [11, 5], [12, 4]].findIndex(([u, v]) => u === x && (v === y || v - 1 === y));
+      return k >= 0 && c > .5 + k * .09 ? 0 : 1;
+    }
+    if(r < 6.9) return Math.floor((a + Math.PI) / Math.PI * 8 + t * 1.5) % 2 ? 3 : 1;
+    if(y >= 11 && y <= 16){ const e = Math.abs(dx); if(e >= 1 + (y - 11) * .4 && e <= 4.2 + (y - 11) * .4 && !(y === 16 && Math.round(e - (y - 11) * .4) === 3)) return 2; }
+    return 0;
+  },
+  gestao(x, y, t){ // lupa com coroa, como o ícone do robô
+    const COROA = ['2..2..2', '22.2.22', '2222222'];
+    const c = pega(COROA, x - 4, y - (t % 3 < .25 ? 0 : 1)); if(c) return c;
+    const dx = x - 7, dy = y - 9, r = Math.hypot(dx, dy);
+    if(r > 3.9 && r < 5.5) return 1;
+    if(r <= 3.9){ const h = [2, 4, 3, 6, 5][x - 5] * (.7 + .3 * Math.sin(t * 2.4 + x)); return x >= 5 && x <= 9 && 12 - y < h ? 3 : 0; }
+    const d = x - y; return x >= 11 && y >= 12 && d >= -2 && d <= 0 && x <= 15 ? 1 : 0;
+  },
+  wfm(x, y, t){ // as ordens vão recebendo o status
+    if(x > 14 || x % 4 === 3 || y % 4 === 3 || y > 14) return 0;
+    const c = t % 6, i = Math.floor(y / 4) * 4 + Math.floor(x / 4), n = c * 4.2, borda = x % 4 !== 1 || y % 4 !== 1;
+    if(i > n) return borda ? 4 : 0;
+    return i > n - 1 ? (Math.floor(t * 10) % 2 ? 1 : 3) : [1, 1, 3, 1, 2, 1, 1, 3, 1, 1, 2, 1, 3, 1, 1, 1][i];
+  },
   robo(x, y, t){
     if(x === 8 && y < 3) return y === 0 ? (t % 1 < .5 ? 2 : 3) : 1;
     if((x === 0 || x === 16) && y > 6 && y < 11) return 3;
@@ -253,6 +298,36 @@ const sobTexto = j => !estreito && j.x * P < W * .53;
 let ultimo = 0;
 function laco(a){ if(a - ultimo > 30){ ultimo = a; quadro(a); } requestAnimationFrame(laco); }
 
+/* ===== Robôs: sempre a versão mais nova que estiver no repositório ===== */
+const REPO = 'OlhoVivoABC/central';
+const limpo = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\(\d+\)/g, '');
+const qualRobo = n => { n = limpo(n); return /alerta/.test(n) ? 'alerta' : /wfm/.test(n) ? 'wfm' : /gestao/.test(n) ? 'gestao' : /certificacao/.test(n) ? 'certificacao' : ''; };
+const versaoDe = n => { const m = limpo(n).replace(/\.zip$/, '').match(/\d+(?:[._-]\d+)*/); return m ? m[0].split(/[._-]/).map(Number) : null; };
+const compara = (a, b) => { for(let i = 0; i < 4; i++){ const d = (a[i] || 0) - (b[i] || 0); if(d) return d; } return 0; };
+function mostraRobos(nomes){
+  for(const li of document.querySelectorAll('[data-robo]')){
+    const b = li.querySelector('.baixar'), fixa = li.dataset.versao ? li.dataset.versao.split('.').map(Number) : null, meu = b.getAttribute('href');
+    let melhor = meu && (!nomes || nomes.includes(meu)) ? {n: meu, v: fixa || [0]} : null;
+    for(const n of nomes || []) if(/\.zip$/i.test(n) && qualRobo(n) === li.dataset.robo){ const v = versaoDe(n) || (n === meu && fixa) || [0]; if(!melhor || compara(v, melhor.v) > 0) melhor = {n, v}; }
+    let aviso = li.querySelector('.falta');
+    if(!melhor){ b.hidden = true; if(!aviso){ aviso = document.createElement('p'); aviso.className = 'falta'; aviso.textContent = 'Arquivo ainda não publicado. Peça ao Rafael.'; li.append(aviso); } continue; }
+    if(aviso) aviso.remove();
+    b.hidden = false; b.setAttribute('href', encodeURIComponent(melhor.n)); b.textContent = melhor.v.some(Boolean) ? 'Baixar a versão ' + melhor.v.join('.') : 'Baixar';
+  }
+}
+async function buscaRobos(){
+  let nomes = null;
+  try{ nomes = JSON.parse(localStorage.getItem('robos')); }catch{}
+  mostraRobos(nomes);
+  try{
+    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/`);
+    if(!r.ok) return;
+    nomes = (await r.json()).filter(a => a.type === 'file').map(a => a.name);
+    try{ localStorage.setItem('robos', JSON.stringify(nomes)); }catch{}
+    mostraRobos(nomes); if(ativo >= 0) ativa(ativo);
+  }catch{}
+}
+
 /* ===== Ligação com a lista ===== */
 const itens = [...document.querySelectorAll('#sites li')], luz = document.getElementById('luz'), sites = document.getElementById('sites'), robo = document.getElementById('robo');
 let ativo = -1, ultimaAcao = -1e9;
@@ -265,6 +340,7 @@ function ativa(i){
   trocaCena(itens[i].dataset.desenho);
 }
 const noRobo = () => robo.getBoundingClientRect().top < innerHeight * .55;
+const naTela = li => { const r = li.getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; };
 function pelaRolagem(){
   if(noRobo()){ ativa(-1); trocaCena('robo'); return true; }
   if(estreito){
@@ -272,7 +348,7 @@ function pelaRolagem(){
     itens.forEach((li, i) => { const r = li.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - linha); if(d < melhor){ melhor = d; m = i; } });
     if(m !== ativo) ativa(m); return true;
   }
-  if(ativo < 0) ativa(0);
+  if(ativo < 0 || !naTela(itens[ativo])){ const i = itens.findIndex(naTela); if(i >= 0) ativa(i); else if(ativo < 0) ativa(0); }
   return false;
 }
 itens.forEach((li, i) => {
@@ -280,7 +356,7 @@ itens.forEach((li, i) => {
   li.addEventListener('focusin', () => { ultimaAcao = performance.now(); ativa(i); });
 });
 // sem ninguém mexendo, o prédio passeia pelos sites
-setInterval(() => { if(calmo || estreito || document.hidden || noRobo() || performance.now() - ultimaAcao < 9000 || sites.querySelector('li:hover')) return; ativa((ativo + 1) % itens.length); }, 4600);
+setInterval(() => { if(calmo || estreito || document.hidden || noRobo() || performance.now() - ultimaAcao < 9000 || sites.querySelector('li:hover')) return; const v = itens.map((_, i) => i).filter(i => naTela(itens[i])); if(v.length) ativa(v[(v.indexOf(ativo) + 1) % v.length]); }, 4600);
 
 addEventListener('pointermove', e => {
   const r = cv.getBoundingClientRect(); mouse = {x: e.clientX - r.left, y: e.clientY - r.top};
@@ -298,7 +374,7 @@ addEventListener('click', e => {
 addEventListener('scroll', pelaRolagem, {passive: true});
 let espera; addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => { medir(); const i = ativo; pelaRolagem(); if(ativo >= 0) ativa(i < 0 ? 0 : ativo); if(calmo) quadro(0); }, 120); });
 // se o aparelho mexer só na barra do navegador, a altura muda sem resize da largura
-medir(); pelaRolagem(); if(ativo < 0 && !noRobo()) ativa(0);
+buscaRobos(); medir(); pelaRolagem(); if(ativo < 0 && !noRobo()) ativa(0);
 if(document.fonts) document.fonts.ready.then(() => { if(ativo >= 0) ativa(ativo); });
 if(calmo){ for(const j of janelas) j.cena = cena; quadro(0); addEventListener('scroll', () => quadro(performance.now()), {passive: true}); itens.forEach(li => { li.addEventListener('pointerenter', () => quadro(performance.now())); li.addEventListener('focusin', () => quadro(performance.now())); }); }
 else requestAnimationFrame(laco);
