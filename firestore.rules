@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Só vale como gestor depois de confirmar o e-mail
+    function gestor() {
+      return request.auth != null
+        && request.auth.token.email == 'olhovivoabcmogi@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    match /pedidos/{pedido} {
+      // Qualquer pessoa pode enviar um pedido, mas não consegue ler nenhum
+      allow create: if request.resource.data.keys().hasOnly(['texto','nome','contato','status','criadoEm'])
+        && request.resource.data.keys().hasAll(['texto','nome','contato','status','criadoEm'])
+        && request.resource.data.texto is string
+        && request.resource.data.texto.size() >= 15
+        && request.resource.data.texto.size() <= 3000
+        && request.resource.data.nome is string
+        && request.resource.data.nome.size() >= 2
+        && request.resource.data.nome.size() <= 80
+        && request.resource.data.contato is string
+        && request.resource.data.contato.size() >= 5
+        && request.resource.data.contato.size() <= 120
+        && request.resource.data.status == 'novo'
+        && request.resource.data.criadoEm == request.time;
+
+      allow read, delete: if gestor();
+
+      allow update: if gestor()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['novo','analise','fazendo','pronto','recusado'];
+    }
+  }
+}

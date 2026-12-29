@@ -26,6 +26,25 @@ h1{margin-top:clamp(48px,11vh,112px);font-weight:850;font-stretch:112%;font-size
 h1 span{display:block}
 .grupo{margin-top:56px;font-weight:800;font-size:1.5rem;letter-spacing:-.02em;line-height:1.2}
 .grupo+ul{margin-top:12px}
+#pedir{margin-top:32px;pointer-events:none}
+#pedir>*{pointer-events:auto}
+.pede{min-height:60px;padding:14px 28px;border:0;border-radius:10px;background:#fff;color:var(--roxo);font:800 1.25rem/1.2 "Mona Sans","Segoe UI",sans-serif;letter-spacing:-.01em;cursor:pointer;transition:background .15s,color .15s,scale .15s}
+.pede:active{scale:.97}
+#ideia{margin-right:20px;padding:24px 28px 28px;border-radius:12px;background:#fff;color:#2a0a3d}
+#ideia h2{font-weight:800;font-size:1.5rem;letter-spacing:-.02em;line-height:1.2;color:var(--roxo)}
+#ideia label{display:block;margin-top:16px;font-weight:700}
+#ideia input,#ideia textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:2px solid #8d779b;border-radius:8px;background:#fff;color:#2a0a3d;font:400 1rem/1.5 "Mona Sans","Segoe UI",sans-serif;scroll-margin:42vh 0 20px}
+#ideia textarea{min-height:148px;resize:vertical}
+#ideia :is(input,textarea):focus{outline:3px solid var(--magenta);outline-offset:0;border-color:var(--magenta)}
+#ideia .dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+#ideia .nota{margin-top:12px;font-size:.9375rem;color:#5f4c6c;text-wrap:pretty}
+#ideia .erro{margin-top:12px;font-weight:700;color:#b3005f}
+#ideia .acoes{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:20px}
+#ideia .envia{background:var(--magenta);color:#fff;min-height:52px;font-size:1.0625rem}
+#ideia .volta{background:transparent;color:var(--roxo);min-height:52px;font-size:1.0625rem;padding:14px 12px;text-decoration:underline;text-underline-offset:4px}
+#ideia button:focus-visible{outline-color:var(--roxo)}
+#ideia .pede:disabled{opacity:.6;cursor:default}
+.isca{position:absolute;left:-9999px}
 #sites{position:relative}
 #luz{position:absolute;left:-20px;right:0;top:0;height:0;border-radius:10px;background:var(--magenta);transition:transform .32s cubic-bezier(.3,1.25,.5,1),height .32s;opacity:0}
 #luz.on{opacity:1}
@@ -50,8 +69,10 @@ h1 span{display:block}
 #robo li::before{content:counter(p);position:absolute;left:0;top:-5px;font-weight:850;font-size:1.75rem;line-height:1.2}
 #robo b{display:block;font-weight:750}
 #robo li span{display:block;color:var(--claro);text-wrap:pretty}
+footer a[hidden]{display:none}
+footer a{pointer-events:auto;display:inline-block;padding:8px 0}
 footer{padding-bottom:32px;font-size:.875rem;color:var(--claro)}
-@media(hover:hover){#sites .baixar:hover{background:#2b0042;color:#fff}}
+@media(hover:hover){#pedir>.pede:hover{background:var(--magenta);color:#fff}#ideia .envia:hover{background:#bf0069}#sites .baixar:hover{background:#2b0042;color:#fff}}
 
 @media(max-width:900px){
   body{display:block}
@@ -60,6 +81,9 @@ footer{padding-bottom:32px;font-size:.875rem;color:var(--claro)}
   .marca{padding-top:24px}
   h1{margin-top:24px;font-size:clamp(3rem,15.5vw,6rem)}
   .grupo{margin-top:40px}
+  #ideia{margin:0 -8px;padding:20px 20px 24px}
+  #ideia .dois{grid-template-columns:minmax(0,1fr)}
+  .pede{width:100%}
   #luz{left:-12px;right:-12px}
   #sites li a{margin:0 -12px;padding:14px 12px 16px}
   #robo{padding-top:72px}
@@ -72,6 +96,25 @@ footer{padding-bottom:32px;font-size:.875rem;color:var(--claro)}
 <main>
   <p class="marca">vivo</p>
   <h1><span>Central</span><span>Olho Vivo</span></h1>
+
+  <div id="pedir" hidden>
+    <button class="pede" id="abre" type="button" aria-expanded="false" aria-controls="ideia">Quero pedir uma automação</button>
+    <form id="ideia" hidden novalidate>
+      <h2 id="ideia-t" tabindex="-1">Quero pedir uma automação</h2>
+      <div id="campos">
+        <label for="i-texto">Descreva a sua ideia</label>
+        <textarea id="i-texto" maxlength="3000" placeholder="O que você faz hoje na mão, de onde vêm os dados e o que gostaria de receber pronto."></textarea>
+        <div class="dois">
+          <div><label for="i-nome">Seu nome</label><input id="i-nome" maxlength="80" autocomplete="name"></div>
+          <div><label for="i-contato">E-mail ou WhatsApp</label><input id="i-contato" maxlength="120"></div>
+        </div>
+        <div class="isca" aria-hidden="true"><label for="i-site">Não preencha</label><input id="i-site" tabindex="-1" autocomplete="off"></div>
+        <p class="nota">Só o Rafael lê os pedidos. Não coloque senha nem dados de cliente.</p>
+        <p class="erro" id="i-erro" role="alert" hidden></p>
+        <div class="acoes"><button class="pede envia" type="submit">Enviar pedido</button><button class="pede volta" type="button" id="fecha">Cancelar</button></div>
+      </div>
+    </form>
+  </div>
 
   <!-- data-desenho escolhe a animação do prédio: cabista, rits, olho, validacao, producao, backlog,
        entrante, adesao, robo, certificacao, gestao, wfm, consolidado -->
@@ -114,8 +157,10 @@ footer{padding-bottom:32px;font-size:.875rem;color:var(--claro)}
     </ol>
   </section>
 </main>
-<footer>Desenvolvido e atualizado por: Rafael Lopes</footer>
+<footer>Desenvolvido e atualizado por: Rafael Lopes<br><a id="ver-pedidos" href="pedidos.html" hidden>Ver pedidos de automação</a></footer>
 
+<script src="config.js"></script>
+<script src="banco.js"></script>
 <script>
 /* ===== Os desenhos. Cada um responde, para a janela (x, y) de uma área 17 x 17 no tempo t,
    0 apagada, 1 branca, 2 magenta, 3 lilás, 4 lilás fraco. olhar = direção do mouse, de -1 a 1. ===== */
@@ -131,7 +176,7 @@ const CORACAO = ['..1111.....1111..','.111111...111111.','11111111.11111111','11
 const PULSO = [6, 6, 6, 6, 6, 4, 2, 5, 8, 10, 7, 6, 6, 6, 6, 6, 6];
 const MEDIA = [5, 8, 12, 9, 12, 7], REAL = [4, 10, 10, 11, 15, 6];
 const pega = (s, x, y) => s[y] && s[y][x] && s[y][x] !== '.' ? +s[y][x] : 0;
-const olhar = {x: 0, y: 0};
+const olhar = {x: 0, y: 0}, ideia = {nivel: 0, enviada: false};
 const DESENHOS = {
   cabista(x, y, t){
     const c = t % 8, sobe = c < 3 ? c / 3 : c < 5.5 ? 1 : c < 7.5 ? 1 - (c - 5.5) / 2 : 0;
@@ -233,6 +278,17 @@ const DESENHOS = {
       if(v >= 0 && v < 5 && u >= 0 && u < 7 && y <= topo) return v === 0 ? 2 : v === 2 || u === 3 ? 4 : 3;
     }
     return 0;
+  },
+  ideia(x, y, t){ // a lâmpada enche conforme a pessoa escreve
+    const dx = x - 8, dy = y - 7, r = Math.hypot(dx, dy), n = ideia.nivel, cheia = n >= 1;
+    if(y >= 14) return Math.abs(dx) <= (y === 16 ? 1 : 2) ? (y === 15 ? 1 : 3) : 0;
+    if(r < 5.4 || (y >= 12 && Math.abs(dx) <= 2)){
+      if(ideia.enviada){ const k = [[5, 7], [6, 8], [7, 9], [8, 8], [9, 7], [10, 6], [11, 5]].some(([u, v]) => u === x && (v === y || v - 1 === y)); if(k) return 2; }
+      if(13 - y < n * 12) return 1;
+      return r > 4.3 && y < 12 || (y >= 12 && Math.abs(dx) === 2) ? 3 : 0;
+    }
+    const raio = r > 6.6 && r < 8.7 && y < 13, a = Math.round(Math.atan2(dy, dx) / Math.PI * 4 * 10) / 10;
+    return cheia && raio && Math.abs(a - Math.round(a)) < .16 && Math.floor(t * 3 + r) % 3 ? 2 : 0;
   },
   robo(x, y, t){
     if(x === 8 && y < 3) return y === 0 ? (t % 1 < .5 ? 2 : 3) : 1;
@@ -353,7 +409,10 @@ function ativa(i){
 }
 const noRobo = () => robo.getBoundingClientRect().top < innerHeight * .55;
 const naTela = li => { const r = li.getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; };
+const form = document.getElementById('ideia');
+const pedindo = () => { if(form.hidden) return false; const r = form.getBoundingClientRect(); return r.bottom > (estreito ? H + 60 : 120) && r.top < innerHeight * .8; };
 function pelaRolagem(){
+  if(pedindo()){ if(ativo >= 0) ativa(-1); trocaCena('ideia'); return true; }
   if(noRobo()){ ativa(-1); trocaCena('robo'); return true; }
   if(estreito){
     const linha = cv.getBoundingClientRect().bottom + (innerHeight - H) * .35; let m = 0, melhor = 1e9;
@@ -364,11 +423,12 @@ function pelaRolagem(){
   return false;
 }
 itens.forEach((li, i) => {
-  li.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse'){ ultimaAcao = performance.now(); ativa(i); } });
+  li.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse' && !(ideia.enviada && pedindo())){ ultimaAcao = performance.now(); ativa(i); } });
   li.addEventListener('focusin', () => { ultimaAcao = performance.now(); ativa(i); });
+  li.addEventListener('pointerleave', () => { if(pedindo()) pelaRolagem(); });
 });
 // sem ninguém mexendo, o prédio passeia pelos sites
-setInterval(() => { if(calmo || estreito || document.hidden || noRobo() || performance.now() - ultimaAcao < 9000 || sites.querySelector('li:hover')) return; const v = itens.map((_, i) => i).filter(i => naTela(itens[i])); if(v.length) ativa(v[(v.indexOf(ativo) + 1) % v.length]); }, 4600);
+setInterval(() => { if(calmo || pedindo() || estreito || document.hidden || noRobo() || performance.now() - ultimaAcao < 9000 || sites.querySelector('li:hover')) return; const v = itens.map((_, i) => i).filter(i => naTela(itens[i])); if(v.length) ativa(v[(v.indexOf(ativo) + 1) % v.length]); }, 4600);
 
 addEventListener('pointermove', e => {
   const r = cv.getBoundingClientRect(); mouse = {x: e.clientX - r.left, y: e.clientY - r.top};
@@ -390,6 +450,47 @@ buscaRobos(); medir(); pelaRolagem(); if(ativo < 0 && !noRobo()) ativa(0);
 if(document.fonts) document.fonts.ready.then(() => { if(ativo >= 0) ativa(ativo); });
 if(calmo){ for(const j of janelas) j.cena = cena; quadro(0); addEventListener('scroll', () => quadro(performance.now()), {passive: true}); itens.forEach(li => { li.addEventListener('pointerenter', () => quadro(performance.now())); li.addEventListener('focusin', () => quadro(performance.now())); }); }
 else requestAnimationFrame(laco);
+
+/* ===== Quero pedir uma automação ===== */
+{
+  const el = id => document.getElementById(id), abre = el('abre'), texto = el('i-texto'), erro = el('i-erro'), envia = form.querySelector('.envia'), campos = el('campos'), titulo = el('ideia-t');
+  const CHAVE = 'pedido-rascunho';
+  let obrigado = null, enviando = false;
+  el('pedir').hidden = el('ver-pedidos').hidden = !banco.ligado && !banco.exemplo;
+  const nivel = () => { ideia.nivel = Math.min(1, texto.value.trim().length / 140); if(calmo) quadro(performance.now()); };
+  const guarda = () => { try{ localStorage.setItem(CHAVE, JSON.stringify([texto.value, el('i-nome').value, el('i-contato').value])); }catch{} };
+  try{ const v = JSON.parse(localStorage.getItem(CHAVE)); if(v) [texto.value, el('i-nome').value, el('i-contato').value] = v; }catch{}
+  const falha = (m, campo) => { erro.textContent = m; erro.hidden = false; if(campo) campo.focus(); };
+  function mostra(sim){
+    if(sim && obrigado){ obrigado.remove(); obrigado = null; campos.hidden = false; titulo.textContent = 'Quero pedir uma automação'; ideia.enviada = false; }
+    form.hidden = !sim; abre.hidden = sim; abre.setAttribute('aria-expanded', sim); erro.hidden = true;
+    nivel(); ultimaAcao = performance.now(); pelaRolagem(); if(!sim && !noRobo() && ativo < 0) ativa(0);
+    (sim ? texto : abre).focus({preventScroll: !sim});
+  }
+  abre.addEventListener('click', () => mostra(true));
+  el('fecha').addEventListener('click', () => mostra(false));
+  form.addEventListener('input', () => { nivel(); guarda(); erro.hidden = true; });
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); if(enviando) return; erro.hidden = true;
+    const p = {texto: texto.value.trim(), nome: el('i-nome').value.trim(), contato: el('i-contato').value.trim()};
+    if(p.texto.length < 15) return falha('Conte um pouco mais sobre a sua ideia.', texto);
+    if(p.nome.length < 2) return falha('Escreva o seu nome.', el('i-nome'));
+    if(p.contato.length < 5) return falha('Deixe um e-mail ou WhatsApp para o Rafael responder.', el('i-contato'));
+    enviando = envia.disabled = true; envia.textContent = 'Enviando…';
+    try{
+      if(!el('i-site').value) await banco.pede(p); // campo escondido preenchido = robô de spam
+      texto.value = ''; guarda();
+      campos.hidden = true; ideia.enviada = true; ideia.nivel = 1; if(calmo) quadro(performance.now());
+      titulo.textContent = 'Pedido enviado';
+      obrigado = document.createElement('div');
+      const m = document.createElement('p'), b = document.createElement('button'), a = document.createElement('div');
+      m.className = 'nota'; m.textContent = `Obrigado, ${p.nome.split(' ')[0]}. O Rafael vai ler e responder em ${p.contato}.`;
+      a.className = 'acoes'; b.type = 'button'; b.className = 'pede envia'; b.textContent = 'Fechar'; b.addEventListener('click', () => { mostra(false); });
+      a.append(b); obrigado.append(m, a); form.append(obrigado); titulo.focus();
+    }catch(x){ falha(x.message); }
+    enviando = envia.disabled = false; envia.textContent = 'Enviar pedido';
+  });
+}
 </script>
 </body>
 </html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pedidos de automação</title>
+<meta name="theme-color" content="#660099">
+<style>
+@font-face{font-family:"Mona Sans";src:url(mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+:root{--roxo:#660099;--magenta:#e6007e;--claro:#ecd9f8;--tinta:#2a0a3d;--suave:#5f4c6c}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--roxo)}
+body{margin:0;color:#fff;font:1rem/1.5 "Mona Sans","Segoe UI",system-ui,sans-serif}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+a{color:inherit}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button,input,select{font:inherit}
+header,main{width:min(100%,1040px);margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:28px}
+.marca{font-weight:800;font-size:1.75rem;letter-spacing:-.04em;line-height:1}
+h1{margin-top:48px;font-weight:850;font-stretch:110%;font-size:clamp(2.25rem,6vw,4.5rem);line-height:.96;letter-spacing:-.045em;text-wrap:balance}
+.b{min-height:48px;padding:10px 20px;border:0;border-radius:8px;background:#fff;color:var(--roxo);font-weight:800;cursor:pointer}
+.b.forte{background:var(--magenta);color:#fff}.b:disabled{opacity:.6}
+.t{min-height:44px;padding:8px 4px;border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#login{margin:32px 0 64px;max-width:440px;padding:28px;border-radius:12px;background:#fff;color:var(--tinta)}
+#login label{display:block;font-weight:700}#login label+label{margin-top:16px}
+#login input{display:block;width:100%;margin-top:6px;padding:12px 14px;border:2px solid #8d779b;border-radius:8px;font-weight:400}
+#login :focus-visible{outline-color:var(--magenta)}
+#login .b{width:100%;margin-top:20px}.pe{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:8px;color:var(--roxo)}
+.aviso{margin-top:16px;font-weight:700;text-wrap:pretty}#login .aviso{color:#8a0049}
+#filtros{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+#filtros button{min-height:44px;padding:8px 16px;border:2px solid #b98ad6;border-radius:8px;background:none;color:#fff;font-weight:700;cursor:pointer}
+#filtros [aria-pressed=true]{background:#fff;border-color:#fff;color:var(--roxo)}
+#lista{margin:24px 0 64px;display:grid;gap:12px}
+#lista li{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:16px 32px;padding:24px 28px;border-radius:12px;background:#fff;color:var(--tinta)}
+.quem{font-weight:800;font-size:1.125rem;color:var(--roxo)}
+.dados{color:var(--suave);font-size:.9375rem;overflow-wrap:anywhere}
+.texto{margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:62ch;font-size:1.0625rem}
+#lista label{display:block;font-weight:700;font-size:.9375rem}
+#lista select{display:block;width:100%;min-height:48px;margin-top:6px;padding:8px 12px;border:2px solid #8d779b;border-radius:8px;background:#fff;color:var(--tinta)}
+#lista :focus-visible{outline-color:var(--magenta)}
+.apaga{margin-top:8px;color:var(--suave)}.apaga.certeza{color:#b3005f}
+.vazio{margin:32px 0 64px;font-size:1.125rem;color:var(--claro)}
+@media(max-width:700px){h1{margin-top:32px}#lista li{grid-template-columns:minmax(0,1fr);padding:20px}#login{padding:22px 20px}}
+</style>
+</head>
+<body>
+<header><a class="marca" href="./" style="text-decoration:none" aria-label="Voltar para a Central">vivo</a><button class="t" id="sair" hidden>Sair</button></header>
+<main>
+  <h1>Pedidos de automação</h1>
+  <p class="aviso" id="demo" hidden>Dados de exemplo.</p>
+
+  <form id="login" hidden novalidate>
+    <label>E-mail<input id="email" type="email" autocomplete="username"></label>
+    <label>Senha<input id="senha" type="password" autocomplete="current-password"></label>
+    <p class="aviso" id="msg" role="alert" hidden></p>
+    <button class="b forte" id="entrar">Entrar</button>
+    <div class="pe"><button class="t" type="button" id="primeiro">Primeiro acesso</button><button class="t" type="button" id="esqueci">Esqueci a senha</button></div>
+  </form>
+
+  <section id="painel" hidden>
+    <div id="filtros" role="group" aria-label="Situação"></div>
+    <p class="aviso" id="erro" role="alert" hidden></p>
+    <ul id="lista"></ul>
+    <p class="vazio" id="vazio" hidden></p>
+    <p style="margin-bottom:48px"><button class="b" id="atualiza">Atualizar</button></p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="banco.js"></script>
+<script>
+const el = id => document.getElementById(id), {STATUS} = banco;
+let pedidos = [], filtro = 'todos';
+const cria = (tag, classe, texto) => { const e = document.createElement(tag); if(classe) e.className = classe; if(texto != null) e.textContent = texto; return e; };
+const avisa = (onde, m) => { onde.textContent = m; onde.hidden = !m; };
+
+function tela(){
+  const d = banco.dentro();
+  el('login').hidden = d; el('painel').hidden = !d; el('sair').hidden = !d; el('demo').hidden = !banco.exemplo;
+  if(d) carrega();
+}
+async function carrega(){
+  el('atualiza').disabled = true; avisa(el('erro'), '');
+  try{ pedidos = await banco.lista(); desenha(); }
+  catch(x){ if(x.status === 401){ tela(); avisa(el('msg'), x.message); } else avisa(el('erro'), x.message); }
+  el('atualiza').disabled = false;
+}
+function contato(c){
+  const n = c.replace(/\D/g, '');
+  const url = /^\S+@\S+\.\S+$/.test(c) ? 'mailto:' + encodeURIComponent(c).replace('%40', '@') : /^[\d\s()+.-]+$/.test(c) && n.length >= 10 && n.length <= 13 ? 'https://wa.me/' + (n.length <= 11 ? '55' + n : n) : '';
+  if(!url) return document.createTextNode(c);
+  const a = cria('a', '', c); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a;
+}
+function desenha(){
+  const conta = s => pedidos.filter(p => s === 'todos' || p.status === s).length;
+  el('filtros').replaceChildren(...['todos', ...Object.keys(STATUS)].map(s => { const b = cria('button', '', `${s === 'todos' ? 'Todos' : STATUS[s]} ${conta(s)}`); b.type = 'button'; b.setAttribute('aria-pressed', s === filtro); b.onclick = () => { filtro = s; desenha(); el('filtros').children[['todos', ...Object.keys(STATUS)].indexOf(s)].focus(); }; return b; }));
+  const vs = pedidos.filter(p => filtro === 'todos' || p.status === filtro);
+  el('lista').replaceChildren(...vs.map(cartao));
+  avisa(el('vazio'), vs.length ? '' : pedidos.length ? 'Nenhum pedido nesta situação.' : 'Ainda não chegou nenhum pedido.');
+}
+function cartao(p){
+  const li = cria('li'), a = cria('div'), b = cria('div'), d = cria('p', 'dados'), l = cria('label', '', 'Situação'), s = cria('select'), x = cria('button', 't apaga', 'Excluir');
+  d.append(contato(p.contato), ' em ' + p.quando.toLocaleString('pt-BR', {dateStyle: 'short', timeStyle: 'short'}));
+  a.append(cria('p', 'quem', p.nome), d, cria('p', 'texto', p.texto));
+  for(const [k, v] of Object.entries(STATUS)) s.append(new Option(v, k, false, k === p.status));
+  s.onchange = async () => { const antes = p.status; s.disabled = true; try{ await banco.muda(p.id, s.value); p.status = s.value; desenha(); }catch(e){ s.value = antes; s.disabled = false; avisa(el('erro'), e.message); } };
+  let certeza; x.type = 'button';
+  x.onclick = async () => {
+    if(!certeza){ x.textContent = 'Excluir de vez?'; x.classList.add('certeza'); certeza = setTimeout(() => { certeza = 0; x.textContent = 'Excluir'; x.classList.remove('certeza'); }, 4000); return; }
+    clearTimeout(certeza); x.disabled = true;
+    try{ await banco.apaga(p.id); pedidos = pedidos.filter(q => q !== p); desenha(); }catch(e){ certeza = 0; x.disabled = false; x.textContent = 'Excluir'; avisa(el('erro'), e.message); }
+  };
+  l.append(s); b.append(l, x); li.append(a, b); return li;
+}
+async function tenta(f){
+  avisa(el('msg'), ''); const bs = el('login').querySelectorAll('button'); bs.forEach(b => b.disabled = true);
+  try{ await f(el('email').value.trim(), el('senha').value); }catch(x){ avisa(el('msg'), x.message.replace(' O que você escreveu continua aqui; tente', ' Tente')); }
+  bs.forEach(b => b.disabled = false);
+}
+el('login').onsubmit = e => { e.preventDefault(); tenta(async (m, s) => { if(await banco.entra(m, s)){ el('senha').value = ''; tela(); } else avisa(el('msg'), 'Falta confirmar o e-mail. Mandamos um link; abra, confirme e entre de novo.'); }); };
+el('primeiro').onclick = () => tenta(async (m, s) => { await banco.cria(m, s); avisa(el('msg'), 'Acesso criado. Abra o link que chegou no e-mail e depois clique em Entrar.'); });
+el('esqueci').onclick = () => tenta(async m => { if(!m) throw new Error('Digite o e-mail primeiro.'); await banco.esqueci(m); avisa(el('msg'), 'Se o e-mail estiver cadastrado, chega um link para criar outra senha.'); });
+el('sair').onclick = () => { banco.sai(); pedidos = []; el('lista').replaceChildren(); tela(); };
+el('atualiza').onclick = carrega;
+if(!banco.ligado && !banco.exemplo){ el('login').hidden = true; const v = cria('p', 'vazio', 'Os pedidos ainda não foram ligados. Siga o LEIA-ME-PEDIDOS.txt.'); document.querySelector('main').append(v); } else tela();
+</script>
+</body>
+</html>

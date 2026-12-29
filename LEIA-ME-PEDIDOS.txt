@@ -1,0 +1,29 @@
+PEDIDOS DE AUTOMAÇÃO: COMO LIGAR (uma vez só)
+
+1. Entre em https://console.firebase.google.com com olhovivoabcmogi@gmail.com e crie um
+   projeto novo, por exemplo: central-pedidos.
+   Não use o projeto de outro site: as regras de um substituiriam as do outro.
+
+2. Authentication > Vamos começar > E-mail/senha > Ativar > Salvar.
+
+3. Firestore Database > Criar banco de dados > edição Standard > local southamerica-east1
+   (São Paulo) > modo de produção.
+   Depois abra a aba Regras, apague tudo, cole o conteúdo do arquivo firestore.rules e
+   clique em Publicar.
+
+4. Configurações do projeto (engrenagem) > Seus apps > ícone </> > registre o app.
+   Copie o bloco "const firebaseConfig = { ... };" para o config.js, no lugar do bloco vazio.
+
+5. Suba o config.js no repositório central. O botão "Quero pedir uma automação" aparece.
+
+6. Abra https://olhovivoabc.github.io/central/pedidos.html, digite o e-mail do gestor e uma
+   senha nova e clique em "Primeiro acesso". Confirme pelo link que chega no e-mail e entre.
+
+PARA VER COMO FICA ANTES DE LIGAR
+https://olhovivoabc.github.io/central/?exemplo
+https://olhovivoabc.github.io/central/pedidos.html?exemplo
+
+NO DIA A DIA
+- Os pedidos ficam em pedidos.html. O link está no rodapé da Central.
+- Só o e-mail do gestor lê, muda a situação e exclui. Quem envia não vê os pedidos dos outros.
+- Não chega aviso quando entra um pedido novo: é preciso abrir a página.
