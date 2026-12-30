@@ -124,5 +124,6 @@ el('sair').onclick = () => { banco.sai(); pedidos = []; el('lista').replaceChild
 el('atualiza').onclick = carrega;
 if(!banco.ligado && !banco.exemplo){ el('login').hidden = true; const v = cria('p', 'vazio', 'Os pedidos ainda não foram ligados. Siga o LEIA-ME-PEDIDOS.txt.'); document.querySelector('main').append(v); } else tela();
 </script>
+<footer style="text-align:center;padding:16px"><span style="font-size:.78rem;color:#fff;background:#4a0072;border-radius:99px;padding:5px 14px">Desenvolvido e atualizado por: Rafael Lopes</span></footer>
 </body>
 </html>
